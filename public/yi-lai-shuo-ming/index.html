@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  依赖说明
+  
+  #
+  
+
+
+  DK之间的依赖关系
+  
+  #
+  
+
+Base SDK 为 AdMob SDK、Billing SDK、Firebase SDK和GDPR SDK提供了本地存储和向游戏引擎进行回调的能力，因此在引入上述SDK前您需要引入Base SDK。
+在AdMob SDK中。我们使用Firebase SDK提供的Taichi方案和Adjust SDK提供的收益上传以进行收益分析，因此在使用AdMob SDK时需要引入并初始化Firebase SDK和Adjust SDK。
+SDK之间的依赖关系图，从A到B的箭头表示A依赖于B
+
+  归因相关
+  
+  #
+  
+
+
+  Adjust
+  
+  #
+  
+
+implementation &#39;com.adjust.sdk:adjust-android:4.33.5&#39;
+implementation &#39;com.android.installreferrer:installreferrer:2.2&#39;
+implementation &#39;com.google.android.gms:play-services-ads-identifier:18.0.1&#39;
+
+  AppsFlyer
+  
+  #
+  
+
+implementation  &#39;com.appsflyer:af-android-sdk:6.17.0&#39;
+
+  Singular
+  
+  #
+  
+
+implementation &#39;com.singular.sdk:singular_sdk:12.6.1&#39;
+
+  广告相关
+  
+  #
+  
+
+目前本SDK的广告使用Admob和Applovin Max所提供的服务.
+
+  Admob &amp; Admob waterfall
+  
+  #
+  
+
+implementation &#39;com.google.android.gms:play-services-ads:24.4.0&#39;
+
+  Applovin Max
+  
+  #
+  
+
+此SDK的AppLovin Max已经整合Amazon Ad Source，使用如下依赖：
+//Applovin MAX
+implementation &#39;com.applovin:applovin-sdk:12.6.1&#39;
+// Amazon Ad Source For Max
+implementation &#39;com.applovin.mediation:amazon-tam-adapter:9.10.2.0&#39;
+implementation &#39;com.amazon.android:aps-sdk:9.10.2&#39;
+
+  Firebase依赖
+  
+  #
+  
+
+目前本SDK使用的Firebase的Bom版本为33.10.0，我们具体使用的依赖如下：">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/yi-lai-shuo-ming/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="依赖说明">
+  <meta property="og:description" content="依赖说明#DK之间的依赖关系#Base SDK 为 AdMob SDK、Billing SDK、Firebase SDK和GDPR SDK提供了本地存储和向游戏引擎进行回调的能力，因此在引入上述SDK前您需要引入Base SDK。
+在AdMob SDK中。我们使用Firebase SDK提供的Taichi方案和Adjust SDK提供的收益上传以进行收益分析，因此在使用AdMob SDK时需要引入并初始化Firebase SDK和Adjust SDK。
+SDK之间的依赖关系图，从A到B的箭头表示A依赖于B
+归因相关#Adjust#implementation &#39;com.adjust.sdk:adjust-android:4.33.5&#39; implementation &#39;com.android.installreferrer:installreferrer:2.2&#39; implementation &#39;com.google.android.gms:play-services-ads-identifier:18.0.1&#39; AppsFlyer#implementation &#39;com.appsflyer:af-android-sdk:6.17.0&#39; Singular#implementation &#39;com.singular.sdk:singular_sdk:12.6.1&#39; 广告相关#目前本SDK的广告使用Admob和Applovin Max所提供的服务.
+Admob &amp; Admob waterfall#implementation &#39;com.google.android.gms:play-services-ads:24.4.0&#39; Applovin Max#此SDK的AppLovin Max已经整合Amazon Ad Source，使用如下依赖：
+//Applovin MAX implementation &#39;com.applovin:applovin-sdk:12.6.1&#39; // Amazon Ad Source For Max implementation &#39;com.applovin.mediation:amazon-tam-adapter:9.10.2.0&#39; implementation &#39;com.amazon.android:aps-sdk:9.10.2&#39; Firebase依赖#目前本SDK使用的Firebase的Bom版本为33.10.0，我们具体使用的依赖如下：">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+<title>依赖说明 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/yi-lai-shuo-ming/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-page">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="active">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>依赖说明</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#依赖说明">依赖说明</a>
+      <ul>
+        <li><a href="#dk之间的依赖关系">DK之间的依赖关系</a></li>
+        <li><a href="#归因相关">归因相关</a>
+          <ul>
+            <li><a href="#adjust">Adjust</a></li>
+            <li><a href="#appsflyer">AppsFlyer</a></li>
+            <li><a href="#singular">Singular</a></li>
+          </ul>
+        </li>
+        <li><a href="#广告相关">广告相关</a>
+          <ul>
+            <li><a href="#admob--admob-waterfall">Admob &amp; Admob waterfall</a></li>
+            <li><a href="#applovin-max">Applovin Max</a></li>
+          </ul>
+        </li>
+        <li><a href="#firebase依赖">Firebase依赖</a></li>
+        <li><a href="#facebook依赖">Facebook依赖</a></li>
+        <li><a href="#billing依赖">Billing依赖</a></li>
+        <li><a href="#cmp依赖">CMP依赖</a></li>
+        <li><a href="#login-sdk依赖">Login SDK依赖</a></li>
+        <li><a href="#pad-sdk依赖">PAD SDK依赖</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="依赖说明">
+  依赖说明
+  
+  <a class="anchor" href="#%e4%be%9d%e8%b5%96%e8%af%b4%e6%98%8e">#</a>
+  
+</h1>
+<h2 id="dk之间的依赖关系">
+  DK之间的依赖关系
+  
+  <a class="anchor" href="#dk%e4%b9%8b%e9%97%b4%e7%9a%84%e4%be%9d%e8%b5%96%e5%85%b3%e7%b3%bb">#</a>
+  
+</h2>
+<p>Base SDK 为 AdMob SDK、Billing SDK、Firebase SDK和GDPR SDK提供了本地存储和向游戏引擎进行回调的能力，因此在引入上述SDK前您需要引入Base SDK。</p>
+<p>在AdMob SDK中。我们使用Firebase SDK提供的Taichi方案和Adjust SDK提供的收益上传以进行收益分析，因此在使用AdMob SDK时需要引入并初始化Firebase SDK和Adjust SDK。</p>
+<figure><img src=".gitbook/assets/未命名绘图.drawio(2).png" alt=""><figcaption><p>SDK之间的依赖关系图，从A到B的箭头表示A依赖于B</p></figcaption></figure>
+<h2 id="归因相关">
+  归因相关
+  
+  <a class="anchor" href="#%e5%bd%92%e5%9b%a0%e7%9b%b8%e5%85%b3">#</a>
+  
+</h2>
+<h3 id="adjust">
+  Adjust
+  
+  <a class="anchor" href="#adjust">#</a>
+  
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.adjust.sdk:adjust-android:4.33.5&#39;</span>
+</span></span><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.android.installreferrer:installreferrer:2.2&#39;</span>
+</span></span><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.google.android.gms:play-services-ads-identifier:18.0.1&#39;</span>
+</span></span></code></pre></div><h3 id="appsflyer">
+  AppsFlyer
+  
+  <a class="anchor" href="#appsflyer">#</a>
+  
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation  <span style="color:#e6db74">&#39;com.appsflyer:af-android-sdk:6.17.0&#39;</span>
+</span></span></code></pre></div><h3 id="singular">
+  Singular
+  
+  <a class="anchor" href="#singular">#</a>
+  
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.singular.sdk:singular_sdk:12.6.1&#39;</span>
+</span></span></code></pre></div><h2 id="广告相关">
+  广告相关
+  
+  <a class="anchor" href="#%e5%b9%bf%e5%91%8a%e7%9b%b8%e5%85%b3">#</a>
+  
+</h2>
+<p>目前本SDK的广告使用Admob和Applovin Max所提供的服务.</p>
+<h3 id="admob--admob-waterfall">
+  Admob &amp; Admob waterfall
+  
+  <a class="anchor" href="#admob--admob-waterfall">#</a>
+  
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.google.android.gms:play-services-ads:24.4.0&#39;</span>
+</span></span></code></pre></div><h3 id="applovin-max">
+  Applovin Max
+  
+  <a class="anchor" href="#applovin-max">#</a>
+  
+</h3>
+<p>此SDK的AppLovin Max已经整合Amazon Ad Source，使用如下依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span><span style="color:#75715e">//Applovin MAX
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin:applovin-sdk:12.6.1&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Amazon Ad Source For Max
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:amazon-tam-adapter:9.10.2.0&#39;</span>
+</span></span><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.amazon.android:aps-sdk:9.10.2&#39;</span>
+</span></span></code></pre></div><h2 id="firebase依赖">
+  Firebase依赖
+  
+  <a class="anchor" href="#firebase%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>目前本SDK使用的Firebase的Bom版本为33.10.0，我们具体使用的依赖如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#a6e22e">platform</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#39;com.google.firebase:firebase-bom:33.10.0&#39;</span><span style="color:#f92672">)</span> <span style="color:#75715e">//Import the Firebase BoM
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.firebase:firebase-analytics&#39;</span> <span style="color:#75715e">//Google Analytics
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.firebase:firebase-config&#39;</span> <span style="color:#75715e">//Firebase Remote Config
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.firebase:firebase-perf&#39;</span><span style="color:#75715e">//Firebase Performance Monitoring
+</span></span></span></code></pre></div><h2 id="facebook依赖">
+  Facebook依赖
+  
+  <a class="anchor" href="#facebook%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>目前本SDK使用的Facebook版本为16.3.0。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.facebook.android:facebook-android-sdk:16.3.0&#39;</span>
+</span></span></code></pre></div><h2 id="billing依赖">
+  Billing依赖
+  
+  <a class="anchor" href="#billing%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>目前本SDK已经接入了GooglePlay结算库（版本：7.1.1），我们具体使用的依赖如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#34;com.android.billingclient:billing:7.1.1&#34;</span>
+</span></span></code></pre></div><h2 id="cmp依赖">
+  CMP依赖
+  
+  <a class="anchor" href="#cmp%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>使用CMP时，需要使用谷歌的UMP依赖以及对sharedpreference的读取能力，我们具体使用的依赖如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span><span style="color:#75715e">//GDPR CMP
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.android.ump:user-messaging-platform:3.0.0&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">//Preference
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#34;androidx.preference:preference:1.2.1&#34;</span>
+</span></span></code></pre></div><h2 id="login-sdk依赖">
+  Login SDK依赖
+  
+  <a class="anchor" href="#login-sdk%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>使用Login SDK时，我们需要谷歌登录和Facebook对应的依赖，具体如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span><span style="color:#75715e">//Facebook SDK
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.facebook.android:facebook-android-sdk:16.3.0&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">//Google Sign-in SDK
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#34;com.google.android.libraries.identity.googleid:googleid:1.1.0&#34;</span>
+</span></span><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#34;androidx.credentials:credentials:1.2.0&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// optional - needed for credentials support from play services, for devices running
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// Android 13 and below.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#34;androidx.credentials:credentials-play-services-auth:1.2.0&#34;</span>
+</span></span></code></pre></div><h2 id="pad-sdk依赖">
+  PAD SDK依赖
+  
+  <a class="anchor" href="#pad-sdk%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>在PAD SDK中，我们使用的具体依赖如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#34;com.google.android.play:asset-delivery:2.2.2&#34;</span>
+</span></span></code></pre></div></article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="方法详情" />
+        <span>方法详情</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/geng-xin-ri-zhi/" class="flex align-center book-icon">
+        <span>更新日志</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="更新日志" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#依赖说明">依赖说明</a>
+      <ul>
+        <li><a href="#dk之间的依赖关系">DK之间的依赖关系</a></li>
+        <li><a href="#归因相关">归因相关</a>
+          <ul>
+            <li><a href="#adjust">Adjust</a></li>
+            <li><a href="#appsflyer">AppsFlyer</a></li>
+            <li><a href="#singular">Singular</a></li>
+          </ul>
+        </li>
+        <li><a href="#广告相关">广告相关</a>
+          <ul>
+            <li><a href="#admob--admob-waterfall">Admob &amp; Admob waterfall</a></li>
+            <li><a href="#applovin-max">Applovin Max</a></li>
+          </ul>
+        </li>
+        <li><a href="#firebase依赖">Firebase依赖</a></li>
+        <li><a href="#facebook依赖">Facebook依赖</a></li>
+        <li><a href="#billing依赖">Billing依赖</a></li>
+        <li><a href="#cmp依赖">CMP依赖</a></li>
+        <li><a href="#login-sdk依赖">Login SDK依赖</a></li>
+        <li><a href="#pad-sdk依赖">PAD SDK依赖</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

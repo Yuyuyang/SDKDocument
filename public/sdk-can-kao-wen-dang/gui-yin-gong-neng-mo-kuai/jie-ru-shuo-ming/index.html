@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  接入说明
+  
+  #
+  
+
+在使用归因SDK时，你可以使用Adjust或者AppsFlyer两种归因模块。这两种模块都需要在自定义的Application中调用initialize方法进行初始化。
+
+  接入测试
+  
+  #
+  
+
+
+  Adjust
+  
+  #
+  
+
+在接入归因模块后，你需要将initialize方法中的isDebug标志位设置为true以开启沙盒模式，此时在Adjust后台切换到沙盒模式可以看到新增的安装和事件。
+
+  AppsFlyer
+  
+  #
+  
+
+在接入归因模块后，你需要将initialize方法中的isDebug标志位设置为true，此时本地AppsFlyer会打印Debug日志。要测试AppsFlyer是否已经接入成功，你需要进入AppsFlyer面板的SDK对接测试页面进行测试。
+
+  
+测试完成后，请务必设置isDebug标志位为false。
+
+
+
+
+  Singular
+  
+  #
+  
+
+在接入归因模块后，请与市场部门人员联系使用SDK对接测试页面进行测试。Singular的本地日志打印由你的基础功能模块中设置的日志打印标志位决定。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="接入说明">
+  <meta property="og:description" content="接入说明#在使用归因SDK时，你可以使用Adjust或者AppsFlyer两种归因模块。这两种模块都需要在自定义的Application中调用initialize方法进行初始化。
+接入测试#Adjust#在接入归因模块后，你需要将initialize方法中的isDebug标志位设置为true以开启沙盒模式，此时在Adjust后台切换到沙盒模式可以看到新增的安装和事件。
+AppsFlyer#在接入归因模块后，你需要将initialize方法中的isDebug标志位设置为true，此时本地AppsFlyer会打印Debug日志。要测试AppsFlyer是否已经接入成功，你需要进入AppsFlyer面板的SDK对接测试页面进行测试。
+测试完成后，请务必设置isDebug标志位为false。Singular#在接入归因模块后，请与市场部门人员联系使用SDK对接测试页面进行测试。Singular的本地日志打印由你的基础功能模块中设置的日志打印标志位决定。">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>接入说明 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="active">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>接入说明</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#接入测试">接入测试</a>
+          <ul>
+            <li><a href="#adjust">Adjust</a></li>
+            <li><a href="#appsflyer">AppsFlyer</a></li>
+            <li><a href="#singular">Singular</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="接入说明">
+  接入说明
+  
+  <a class="anchor" href="#%e6%8e%a5%e5%85%a5%e8%af%b4%e6%98%8e">#</a>
+  
+</h1>
+<p>在使用归因SDK时，你可以使用Adjust或者AppsFlyer两种归因模块。这两种模块都需要在自定义的Application中调用initialize方法进行初始化。</p>
+<h2 id="接入测试">
+  接入测试
+  
+  <a class="anchor" href="#%e6%8e%a5%e5%85%a5%e6%b5%8b%e8%af%95">#</a>
+  
+</h2>
+<h3 id="adjust">
+  Adjust
+  
+  <a class="anchor" href="#adjust">#</a>
+  
+</h3>
+<p>在接入归因模块后，你需要将initialize方法中的isDebug标志位设置为true以开启沙盒模式，此时在Adjust后台切换到沙盒模式可以看到新增的安装和事件。</p>
+<h3 id="appsflyer">
+  AppsFlyer
+  
+  <a class="anchor" href="#appsflyer">#</a>
+  
+</h3>
+<p>在接入归因模块后，你需要将initialize方法中的isDebug标志位设置为true，此时本地AppsFlyer会打印Debug日志。要测试AppsFlyer是否已经接入成功，你需要进入AppsFlyer面板的SDK对接测试页面进行测试。</p>
+<blockquote class="book-hint default">
+  
+测试完成后，请务必设置isDebug标志位为false。
+
+</blockquote>
+
+<h3 id="singular">
+  Singular
+  
+  <a class="anchor" href="#singular">#</a>
+  
+</h3>
+<p>在接入归因模块后，请与市场部门人员联系使用SDK对接测试页面进行测试。Singular的本地日志打印由你的基础功能模块中设置的日志打印标志位决定。</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="方法详情" />
+        <span>方法详情</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="flex align-center book-icon">
+        <span>基础功能模块</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="基础功能模块" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#接入测试">接入测试</a>
+          <ul>
+            <li><a href="#adjust">Adjust</a></li>
+            <li><a href="#appsflyer">AppsFlyer</a></li>
+            <li><a href="#singular">Singular</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

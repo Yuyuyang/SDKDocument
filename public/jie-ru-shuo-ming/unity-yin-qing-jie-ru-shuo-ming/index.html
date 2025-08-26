@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Unity引擎接入说明
+  
+  #
+  
+
+对于unity引擎，我们提供C#文件来方便接入，你可以在如下链接的Unity文件夹中找到对应的接口文件：
+{% embed url=&ldquo;
+  https://codeup.aliyun.com/60825629c7972588ac363253/techcenter/GameSdk-Android/tags?tab=release&#34; %}
+
+  
+在使用 Unity引擎时，你应该引入 Unity Adapter 功能库。&#x20;
+
+
+
+
+  从Unity Editor导出Android工程
+  
+  #
+  
+
+在Unity Editor中，点击 File-Build Setting，点击Player Settings按钮。在左侧菜单选择Player选项，在右侧找到Other Settings中的Configuration部分，确认Scripting Backend和Target Architectures如下所示：
+导出设置
+回到Build Setting界面，切换平台至Android，勾选Export Project选项。点击下方的Export按钮，选择要导出的目录位置。
+导出为安卓工程
+
+  配置Android工程
+  
+  #
+  
+
+首先在Android Studio中打开新生成的安卓项目，你有可能会遇到一个gradle文件的异常错误。在launcher的build.gradle文件中找到如下部分并移除：
+signingConfigs {
+    release {
+        storeFile file(&#39;&#39;)
+        storePassword &#39;&#39;
+        keyAlias &#39;&#39;
+        keyPassword &#39;&#39;
+    }
+}
+有时你可能还会遇到signingConfig的配置问题。在launcher的build.gradle文件中找到如下部分，将signingConfig后的配置改为signingConfigs.debug：
+buildTypes {
+    debug {
+        ...
+        signingConfig signingConfigs.debug
+        ...
+    }
+    release {
+        ...
+        signingConfig signingConfigs.debug
+        ...
+    }
+}
+此时你的Android工程应该可以正常编译。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="Unity引擎接入说明">
+  <meta property="og:description" content="Unity引擎接入说明#对于unity引擎，我们提供C#文件来方便接入，你可以在如下链接的Unity文件夹中找到对应的接口文件：
+{% embed url=“https://codeup.aliyun.com/60825629c7972588ac363253/techcenter/GameSdk-Android/tags?tab=release&#34; %}
+在使用 Unity引擎时，你应该引入 Unity Adapter 功能库。 从Unity Editor导出Android工程#在Unity Editor中，点击 File-Build Setting，点击Player Settings按钮。在左侧菜单选择Player选项，在右侧找到Other Settings中的Configuration部分，确认Scripting Backend和Target Architectures如下所示：
+导出设置
+回到Build Setting界面，切换平台至Android，勾选Export Project选项。点击下方的Export按钮，选择要导出的目录位置。
+导出为安卓工程
+配置Android工程#首先在Android Studio中打开新生成的安卓项目，你有可能会遇到一个gradle文件的异常错误。在launcher的build.gradle文件中找到如下部分并移除：
+signingConfigs { release { storeFile file(&#39;&#39;) storePassword &#39;&#39; keyAlias &#39;&#39; keyPassword &#39;&#39; } } 有时你可能还会遇到signingConfig的配置问题。在launcher的build.gradle文件中找到如下部分，将signingConfig后的配置改为signingConfigs.debug：
+buildTypes { debug { ... signingConfig signingConfigs.debug ... } release { ... signingConfig signingConfigs.debug ... } } 此时你的Android工程应该可以正常编译。">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="jie-ru-shuo-ming">
+<title>Unity引擎接入说明 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-jie-ru-shuo-ming">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="active">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Unity引擎接入说明</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#unity引擎接入说明">Unity引擎接入说明</a>
+      <ul>
+        <li><a href="#从unity-editor导出android工程">从Unity Editor导出Android工程</a></li>
+        <li><a href="#配置android工程">配置Android工程</a></li>
+        <li><a href="#分析android工程">分析Android工程</a>
+          <ul>
+            <li></li>
+            <li><a href="#整体项目的配置">整体项目的配置</a></li>
+            <li><a href="#launcher模块的配置">launcher模块的配置</a></li>
+          </ul>
+        </li>
+        <li><a href="#广告源的引入">广告源的引入</a></li>
+        <li><a href="#开启硬件加速">开启硬件加速</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="unity引擎接入说明">
+  Unity引擎接入说明
+  
+  <a class="anchor" href="#unity%e5%bc%95%e6%93%8e%e6%8e%a5%e5%85%a5%e8%af%b4%e6%98%8e">#</a>
+  
+</h1>
+<p>对于unity引擎，我们提供C#文件来方便接入，你可以在如下链接的Unity文件夹中找到对应的接口文件：</p>
+<p>{% embed url=&ldquo;
+  <a href="https://codeup.aliyun.com/60825629c7972588ac363253/techcenter/GameSdk-Android/tags?tab=release%22">https://codeup.aliyun.com/60825629c7972588ac363253/techcenter/GameSdk-Android/tags?tab=release"</a> %}</p>
+<blockquote class="book-hint default">
+  
+在使用 Unity引擎时，你应该引入 Unity Adapter 功能库。&#x20;
+
+</blockquote>
+
+<h2 id="从unity-editor导出android工程">
+  从Unity Editor导出Android工程
+  
+  <a class="anchor" href="#%e4%bb%8eunity-editor%e5%af%bc%e5%87%baandroid%e5%b7%a5%e7%a8%8b">#</a>
+  
+</h2>
+<p>在Unity Editor中，点击 File-Build Setting，点击Player Settings按钮。在左侧菜单选择Player选项，在右侧找到Other Settings中的Configuration部分，确认Scripting Backend和Target Architectures如下所示：</p>
+<figure><img src="../.gitbook/assets/image (12).png" alt=""><figcaption><p>导出设置</p></figcaption></figure>
+<p>回到Build Setting界面，切换平台至Android，勾选Export Project选项。点击下方的Export按钮，选择要导出的目录位置。</p>
+<figure><img src="../.gitbook/assets/image (13).png" alt=""><figcaption><p>导出为安卓工程</p></figcaption></figure>
+<h2 id="配置android工程">
+  配置Android工程
+  
+  <a class="anchor" href="#%e9%85%8d%e7%bd%aeandroid%e5%b7%a5%e7%a8%8b">#</a>
+  
+</h2>
+<p>首先在Android Studio中打开新生成的安卓项目，你有可能会遇到一个gradle文件的异常错误。在launcher的build.gradle文件中找到如下部分并移除：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>signingConfigs <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    release <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        storeFile <span style="color:#a6e22e">file</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#39;&#39;</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>        storePassword <span style="color:#e6db74">&#39;&#39;</span>
+</span></span><span style="display:flex;"><span>        keyAlias <span style="color:#e6db74">&#39;&#39;</span>
+</span></span><span style="display:flex;"><span>        keyPassword <span style="color:#e6db74">&#39;&#39;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>有时你可能还会遇到signingConfig的配置问题。在launcher的build.gradle文件中找到如下部分，将signingConfig后的配置改为signingConfigs.debug：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>buildTypes <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    debug <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>        signingConfig signingConfigs<span style="color:#f92672">.</span><span style="color:#a6e22e">debug</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>    release <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>        signingConfig signingConfigs<span style="color:#f92672">.</span><span style="color:#a6e22e">debug</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>此时你的Android工程应该可以正常编译。</p>
+<h2 id="分析android工程">
+  分析Android工程
+  
+  <a class="anchor" href="#%e5%88%86%e6%9e%90android%e5%b7%a5%e7%a8%8b">#</a>
+  
+</h2>
+<p>目前你的Android工程结构应该如下图所示：</p>
+<figure><img src="../.gitbook/assets/image (10).png" alt="" width="503"><figcaption><p>Android项目结构</p></figcaption></figure>
+<p>可以看到该工程有两个模块：launcher和unityLibrary。简单介绍这两个模块如下：</p>
+<h4 id="launcher">
+  launcher
+  
+  <a class="anchor" href="#launcher">#</a>
+  
+</h4>
+<p>launcher是整个应用的启动点，它的主要职责是与 Android 系统进行交互，处理应用的启动流程。这些启动流程与传统 Android 应用一致。</p>
+<h4 id="unitylibrary">
+  unityLibrary
+  
+  <a class="anchor" href="#unitylibrary">#</a>
+  
+</h4>
+<p>unityLibrary 模块包含了所有与 Unity 引擎和游戏相关的代码和资源。这是游戏实际运行的核心模块。Unity 在打包过程中会将游戏内容和 Unity 引擎自身打包进这个模块。</p>
+<h4 id="工作流程">
+  工作流程
+  
+  <a class="anchor" href="#%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b">#</a>
+  
+</h4>
+<ul>
+<li>当 <code>launcher</code> 模块调用 Unity 时，<code>unitylibrary</code> 模块中的 <code>UnityPlayerActivity</code> 类被激活。</li>
+<li><code>UnityPlayerActivity</code> 类负责启动 Unity 引擎，加载必要的资源（如游戏场景、纹理等），并渲染画面。</li>
+<li>游戏的逻辑、用户输入、物理引擎等所有功能都由 <code>unitylibrary</code> 中的 Unity 引擎管理。</li>
+<li><code>unitylibrary</code> 模块会不断与 <code>launcher</code> 模块协作，以处理游戏的暂停、恢复和销毁等操作。</li>
+</ul>
+<h3 id="整体项目的配置">
+  整体项目的配置
+  
+  <a class="anchor" href="#%e6%95%b4%e4%bd%93%e9%a1%b9%e7%9b%ae%e7%9a%84%e9%85%8d%e7%bd%ae">#</a>
+  
+</h3>
+<h4 id="buildgradle文件project">
+  build.gradle文件（Project）
+  
+  <a class="anchor" href="#buildgradle%e6%96%87%e4%bb%b6project">#</a>
+  
+</h4>
+<p>在Project层级的build.gradle文件中，加入如下字段：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>buildscript <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    repositories <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        google<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        mavenCentral<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    dependencies <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        classpath <span style="color:#e6db74">&#39;com.google.gms:google-services:4.4.3&#39;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><h4 id="gradleproperties文件project">
+  gradle.properties文件（Project）
+  
+  <a class="anchor" href="#gradleproperties%e6%96%87%e4%bb%b6project">#</a>
+  
+</h4>
+<p>在项目层级（而非全局层级）的gradle.properties文件中，增加以下选项：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>android<span style="color:#f92672">.</span><span style="color:#a6e22e">enableJetifier</span><span style="color:#f92672">=</span><span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>android<span style="color:#f92672">.</span><span style="color:#a6e22e">useAndroidX</span><span style="color:#f92672">=</span><span style="color:#66d9ef">true</span>
+</span></span></code></pre></div><h3 id="launcher模块的配置">
+  launcher模块的配置
+  
+  <a class="anchor" href="#launcher%e6%a8%a1%e5%9d%97%e7%9a%84%e9%85%8d%e7%bd%ae">#</a>
+  
+</h3>
+<h4 id="buildgradle文件">
+  build.gradle文件
+  
+  <a class="anchor" href="#buildgradle%e6%96%87%e4%bb%b6">#</a>
+  
+</h4>
+<p><strong>增加google-services配置</strong></p>
+<p>在此文件开头添加以下字段：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>apply plugin: <span style="color:#e6db74">&#39;com.google.gms.google-services&#39;</span>
+</span></span></code></pre></div><h4 id="google-servicesjson文件">
+  google-services.json文件
+  
+  <a class="anchor" href="#google-servicesjson%e6%96%87%e4%bb%b6">#</a>
+  
+</h4>
+<p>将项目的google-services.json文件放置在launcher/src目录下。</p>
+<h4 id="androidmanifestxml文件">
+  AndroidManifest.xml文件
+  
+  <a class="anchor" href="#androidmanifestxml%e6%96%87%e4%bb%b6">#</a>
+  
+</h4>
+<p>在此文件中的application字段中增加如下字段：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;uses-permission</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;com.google.android.gms.permission.AD_ID&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;application</span> <span style="color:#a6e22e">android:label=</span><span style="color:#e6db74">&#34;@string/app_name&#34;</span> <span style="color:#a6e22e">android:icon=</span><span style="color:#e6db74">&#34;@mipmap/app_icon&#34;</span> <span style="color:#a6e22e">android:roundIcon=</span><span style="color:#e6db74">&#34;@mipmap/app_icon_round&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>     <span style="color:#75715e">&lt;!-- This meta-data tag is required to use Google Play Services. --&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;meta-data</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;com.google.android.gms.ads.APPLICATION_ID&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:value=</span><span style="color:#e6db74">&#34;ca-app-pub-3940256099942544~3347511713&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/application&gt;</span>
+</span></span></code></pre></div><blockquote class="book-hint default">
+  
+注意将SDK的包名和广告id替换成你所使用的对应包名和广告id。
+
+</blockquote>
+
+<p>进行以上配置后，你应该可以进行Android打包了。</p>
+<h2 id="广告源的引入">
+  广告源的引入
+  
+  <a class="anchor" href="#%e5%b9%bf%e5%91%8a%e6%ba%90%e7%9a%84%e5%bc%95%e5%85%a5">#</a>
+  
+</h2>
+<p>如果你需要引入某些特殊广告源，这些广告源可能会依赖于第三方Maven仓库。你应该在settings.gradle文件的dependencyResolutionManagement字段中配置这些仓库，例如你需要引入mintegral和pangle广告源，则settings.gradle中的dependencyResolutionManagement字段应该如下所示：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>dependencyResolutionManagement <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    repositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">set</span><span style="color:#f92672">(</span>RepositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">PREFER_SETTINGS</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    repositories <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        google<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        mavenCentral<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        maven <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>            url  <span style="color:#e6db74">&#34;https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>        maven <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>            url <span style="color:#e6db74">&#39;https://android-sdk.is.com/&#39;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>        maven <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>            url <span style="color:#e6db74">&#39;https://artifact.bytedance.com/repository/pangle/&#39;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>        flatDir <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>            dirs <span style="color:#e6db74">&#34;${project(&#39;:unityLibrary&#39;).projectDir}/libs&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>gr
+</span></span></code></pre></div><p>具体广告源的引入请参考接入说明中的Ad SDK部分。</p>
+<h2 id="开启硬件加速">
+  开启硬件加速
+  
+  <a class="anchor" href="#%e5%bc%80%e5%90%af%e7%a1%ac%e4%bb%b6%e5%8a%a0%e9%80%9f">#</a>
+  
+</h2>
+<p>当你使用Admob Waterfall 作为广告组件时，其中使用了原生广告作为插屏和激励。根据谷歌的原生广告要求，你需要开启硬件加速。Unity项目导出为安卓工程后，默认没有开启此选项。</p>
+<p>要开启硬件加速，你需要将导出的android工程中，unityLibrary下AndroidManifest.xml中的android:hardwareAccelerated设置true。</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="Cocos2dx/Axmol引擎接入说明" />
+        <span>Cocos2dx/Axmol引擎接入说明</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/" class="flex align-center book-icon">
+        <span>SDK参考文档</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="SDK参考文档" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#unity引擎接入说明">Unity引擎接入说明</a>
+      <ul>
+        <li><a href="#从unity-editor导出android工程">从Unity Editor导出Android工程</a></li>
+        <li><a href="#配置android工程">配置Android工程</a></li>
+        <li><a href="#分析android工程">分析Android工程</a>
+          <ul>
+            <li></li>
+            <li><a href="#整体项目的配置">整体项目的配置</a></li>
+            <li><a href="#launcher模块的配置">launcher模块的配置</a></li>
+          </ul>
+        </li>
+        <li><a href="#广告源的引入">广告源的引入</a></li>
+        <li><a href="#开启硬件加速">开启硬件加速</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

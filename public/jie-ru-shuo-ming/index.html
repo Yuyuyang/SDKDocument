@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  接入说明
+  
+  #
+  
+
+本SDK使用线上Maven形式进行依赖管理，同时使用BoM进行版本控制。要使用此SDK，首先你应该在你的Gradle文件中指定使用的Maven仓库。
+
+  
+本SDK需要的最低AGP版本为8.6.0，推荐使用的Google Services插件版本为4.4.3.
+
+
+
+
+  第1步：指定Maven仓库
+  
+  #
+  
+
+在你的项目级的settings.gradle文件中，添加如下Maven仓库：
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        ...
+        maven { url &#39;https://maven.aliyun.com/repository/public&#39; }
+        maven {
+            credentials {
+                username &#39;yourusername&#39;
+                password &#39;yourpassword&#39;
+            }
+            url &#39;https://packages.aliyun.com/maven/repository/2098332-release-EeT20f&#39;//生产库
+            //url &#39;https://packages.aliyun.com/maven/repository/2098332-snapshot-VBoGtg&#39;//开发库
+        }
+        ...
+    }
+}
+
+  第2步：引入GameSDK依赖
+  
+  #
+  
+
+你可以在你的模块级Gradle文件中使用如下代码，添加您需要在应用中使用的游戏SDK的依赖项。我们建议使用GameSdk BoM来实现库版本控制。
+dependencies {
+  // ...
+
+  // 引入GameSdk BoM
+  implementation platform(&#34;com.shxysoft.gamesdk:gamesdk-bom:3.6.5&#34;)
+
+  // 当使用BoM的时候，你不需要引入具体的模块版本
+
+  // 添加GameSDK核心库依赖
+  implementation &#34;com.shxysoft.gamesdk:gamesdk-core&#34;
+  
+  //添加你使用的游戏引擎适配库，如添加Cocos2dx引擎的适配库
+  implementation &#34;com.shxysoft.gamesdk:gamesdk-cocos2dxadapter&#34;
+
+  // TODO: 添加其他你需要的GameSDK功能库，具体见下表
+  // 举例：添加Max版本广告库和Max版本CMP库
+  implementation &#34;com.shxysoft.gamesdk:gamesdk-ads-maxadapter&#34;
+  implementation &#34;com.shxysoft.gamesdk:gamesdk-cmp-maxadapter&#34;
+}
+
+  第3步：初始化库文件
+  
+  #
+  
+
+你可以根据SDK参考文档的对应模块中的初始化部分，初始化你引入的库文件。假设如下是你的activity文件的onCreat()部分：">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/jie-ru-shuo-ming/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="接入说明">
+  <meta property="og:description" content="接入说明#本SDK使用线上Maven形式进行依赖管理，同时使用BoM进行版本控制。要使用此SDK，首先你应该在你的Gradle文件中指定使用的Maven仓库。
+本SDK需要的最低AGP版本为8.6.0，推荐使用的Google Services插件版本为4.4.3.第1步：指定Maven仓库#在你的项目级的settings.gradle文件中，添加如下Maven仓库：
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS) repositories { google() mavenCentral() ... maven { url &#39;https://maven.aliyun.com/repository/public&#39; } maven { credentials { username &#39;yourusername&#39; password &#39;yourpassword&#39; } url &#39;https://packages.aliyun.com/maven/repository/2098332-release-EeT20f&#39;//生产库 //url &#39;https://packages.aliyun.com/maven/repository/2098332-snapshot-VBoGtg&#39;//开发库 } ... } } 第2步：引入GameSDK依赖#你可以在你的模块级Gradle文件中使用如下代码，添加您需要在应用中使用的游戏SDK的依赖项。我们建议使用GameSdk BoM来实现库版本控制。
+dependencies { // ... // 引入GameSdk BoM implementation platform(&#34;com.shxysoft.gamesdk:gamesdk-bom:3.6.5&#34;) // 当使用BoM的时候，你不需要引入具体的模块版本 // 添加GameSDK核心库依赖 implementation &#34;com.shxysoft.gamesdk:gamesdk-core&#34; //添加你使用的游戏引擎适配库，如添加Cocos2dx引擎的适配库 implementation &#34;com.shxysoft.gamesdk:gamesdk-cocos2dxadapter&#34; // TODO: 添加其他你需要的GameSDK功能库，具体见下表 // 举例：添加Max版本广告库和Max版本CMP库 implementation &#34;com.shxysoft.gamesdk:gamesdk-ads-maxadapter&#34; implementation &#34;com.shxysoft.gamesdk:gamesdk-cmp-maxadapter&#34; } 第3步：初始化库文件#你可以根据SDK参考文档的对应模块中的初始化部分，初始化你引入的库文件。假设如下是你的activity文件的onCreat()部分：">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="website">
+<title>接入说明 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/jie-ru-shuo-ming/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<link rel="alternate" type="application/rss+xml" href="http://localhost:53897/jie-ru-shuo-ming/index.xml" title="上海襄翼-游戏SDK文档" />
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-section book-type-jie-ru-shuo-ming">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="active">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>接入说明</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#第1步指定maven仓库">第1步：指定Maven仓库</a></li>
+        <li><a href="#第2步引入gamesdk依赖">第2步：引入GameSDK依赖</a></li>
+        <li><a href="#第3步初始化库文件">第3步：初始化库文件</a></li>
+        <li><a href="#第4步使用对应功能">第4步：使用对应功能</a></li>
+        <li><a href="#功能库列表">功能库列表</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="接入说明">
+  接入说明
+  
+  <a class="anchor" href="#%e6%8e%a5%e5%85%a5%e8%af%b4%e6%98%8e">#</a>
+  
+</h1>
+<p>本SDK使用线上Maven形式进行依赖管理，同时使用BoM进行版本控制。要使用此SDK，首先你应该在你的Gradle文件中指定使用的Maven仓库。</p>
+<blockquote class="book-hint default">
+  
+本SDK需要的最低AGP版本为8.6.0，推荐使用的Google Services插件版本为4.4.3.
+
+</blockquote>
+
+<h2 id="第1步指定maven仓库">
+  第1步：指定Maven仓库
+  
+  <a class="anchor" href="#%e7%ac%ac1%e6%ad%a5%e6%8c%87%e5%ae%9amaven%e4%bb%93%e5%ba%93">#</a>
+  
+</h2>
+<p>在你的项目级的settings.gradle文件中，添加如下Maven仓库：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>dependencyResolutionManagement <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    repositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">set</span><span style="color:#f92672">(</span>RepositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">FAIL_ON_PROJECT_REPOS</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    repositories <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        google<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        mavenCentral<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#39;https://maven.aliyun.com/repository/public&#39;</span> <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>        maven <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>            credentials <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>                username <span style="color:#e6db74">&#39;yourusername&#39;</span>
+</span></span><span style="display:flex;"><span>                password <span style="color:#e6db74">&#39;yourpassword&#39;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>            url <span style="color:#e6db74">&#39;https://packages.aliyun.com/maven/repository/2098332-release-EeT20f&#39;</span><span style="color:#75715e">//生产库
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>            <span style="color:#75715e">//url &#39;https://packages.aliyun.com/maven/repository/2098332-snapshot-VBoGtg&#39;//开发库
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><h2 id="第2步引入gamesdk依赖">
+  第2步：引入GameSDK依赖
+  
+  <a class="anchor" href="#%e7%ac%ac2%e6%ad%a5%e5%bc%95%e5%85%a5gamesdk%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>你可以在你的模块级Gradle文件中使用如下代码，添加您需要在应用中使用的游戏SDK的依赖项。我们建议使用GameSdk BoM来实现库版本控制。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>dependencies <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// ...
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// 引入GameSdk BoM
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  implementation <span style="color:#a6e22e">platform</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;com.shxysoft.gamesdk:gamesdk-bom:3.6.5&#34;</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// 当使用BoM的时候，你不需要引入具体的模块版本
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// 添加GameSDK核心库依赖
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  implementation <span style="color:#e6db74">&#34;com.shxysoft.gamesdk:gamesdk-core&#34;</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">//添加你使用的游戏引擎适配库，如添加Cocos2dx引擎的适配库
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  implementation <span style="color:#e6db74">&#34;com.shxysoft.gamesdk:gamesdk-cocos2dxadapter&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// TODO: 添加其他你需要的GameSDK功能库，具体见下表
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  <span style="color:#75715e">// 举例：添加Max版本广告库和Max版本CMP库
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  implementation <span style="color:#e6db74">&#34;com.shxysoft.gamesdk:gamesdk-ads-maxadapter&#34;</span>
+</span></span><span style="display:flex;"><span>  implementation <span style="color:#e6db74">&#34;com.shxysoft.gamesdk:gamesdk-cmp-maxadapter&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><h2 id="第3步初始化库文件">
+  第3步：初始化库文件
+  
+  <a class="anchor" href="#%e7%ac%ac3%e6%ad%a5%e5%88%9d%e5%a7%8b%e5%8c%96%e5%ba%93%e6%96%87%e4%bb%b6">#</a>
+  
+</h2>
+<p>你可以根据SDK参考文档的对应模块中的初始化部分，初始化你引入的库文件。假设如下是你的activity文件的onCreat()部分：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#75715e">//初始化基础功能模块，你总是应该首先初始化这个模块</span>
+</span></span><span style="display:flex;"><span>BaseSdk.<span style="color:#a6e22e">init</span>(<span style="color:#66d9ef">this</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">//初始化其他库文件，如广告功能库</span>
+</span></span><span style="display:flex;"><span>init(<span style="color:#66d9ef">this</span>, <span style="color:#e6db74">&#34;&#34;</span>, <span style="color:#e6db74">&#34;ca-app-pub-3940256099942544/5224354917&#34;</span>, <span style="color:#e6db74">&#34;ca-app-pub-3940256099942544/1033173712&#34;</span>, <span style="color:#e6db74">&#34;ca-app-pub-3940256099942544/6300978111&#34;</span>, <span style="color:#e6db74">&#34;ca-app-pub-3940256099942544/9257395921&#34;</span>, <span style="color:#66d9ef">true</span>, <span style="color:#66d9ef">null</span>);
+</span></span></code></pre></div><h2 id="第4步使用对应功能">
+  第4步：使用对应功能
+  
+  <a class="anchor" href="#%e7%ac%ac4%e6%ad%a5%e4%bd%bf%e7%94%a8%e5%af%b9%e5%ba%94%e5%8a%9f%e8%83%bd">#</a>
+  
+</h2>
+<p>你可以参考SDK参考文档中，各个模块的方法详情和接入说明部分来使用对应的SDK功能。</p>
+<h2 id="功能库列表">
+  功能库列表
+  
+  <a class="anchor" href="#%e5%8a%9f%e8%83%bd%e5%ba%93%e5%88%97%e8%a1%a8">#</a>
+  
+</h2>
+<p>在使用任何GameSDK功能库前，你应该总是引入Core库。</p>
+<table><thead><tr><th width="179">功能库</th><th width="348">Gradle依赖项</th><th>最新版本</th></tr></thead><tbody><tr><td>GameSDK BoM</td><td>com.shxysoft.gamesdk:gamesdk-bom</td><td>3.6.5</td></tr><tr><td>Core</td><td>com.shxysoft.gamesdk:gamesdk-core</td><td>2.5.5</td></tr><tr><td>Admob Ads</td><td>com.shxysoft.gamesdk:gamesdk-ads-admobadapter</td><td>2.2.0</td></tr><tr><td>Admob Waterfall Ads 4.0</td><td>com.shxysoft.gamesdk:gamesdk-ads-admobwaterfalladapter</td><td>1.1.3</td></tr><tr><td>Max Ads</td><td>com.shxysoft.gamesdk:gamesdk-ads-maxadapter</td><td>1.2.0</td></tr><tr><td>Admob CMP</td><td>com.shxysoft.gamesdk:gamesdk-cmp-admobadapter</td><td>2.0.1</td></tr><tr><td>Max CMP</td><td>com.shxysoft.gamesdk:gamesdk-cmp-maxadapter</td><td>1.1.1</td></tr><tr><td>Adjust</td><td>com.shxysoft.gamesdk:gamesdk-attribution-adjustadapter</td><td>1.1.3</td></tr><tr><td>Appsflyer</td><td>com.shxysoft.gamesdk:gamesdk-attribution-appsflyeradapter</td><td>1.2.1</td></tr><tr><td>Singular</td><td>com.shxysoft.gamesdk:gamesdk-attribution-singularadapter</td><td>1.0.6</td></tr><tr><td>Cocos2dx</td><td>com.shxysoft.gamesdk:gamesdk-cocos2dxadapter</td><td>2.2.0</td></tr><tr><td>Axmol</td><td>com.shxysoft.gamesdk:gamesdk-axmoladapter</td><td>1.1.0</td></tr><tr><td>Unity</td><td>com.shxysoft.gamesdk:gamesdk-unityadapter</td><td>2.2.2</td></tr><tr><td>Facebook</td><td>com.shxysoft.gamesdk:gamesdk-facebook</td><td>1.0.0</td></tr><tr><td>Login</td><td>com.shxysoft.gamesdk:gamesdk-login</td><td>1.0.0</td></tr><tr><td>Billing</td><td>com.shxysoft.gamesdk:gamesdk-billing</td><td>1.1.0</td></tr><tr><td>RemoteData</td><td>com.shxysoft.gamesdk:gamesdk-data-remote</td><td>1.0.2</td></tr><tr><td>PAD</td><td>com.shxysoft.gamesdk:gamesdk-pad</td><td>1.0.2</td></tr></tbody></table>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+    </span>
+    <span>
+    
+      <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="flex align-center book-icon">
+        <span>Cocos2dx/Axmol引擎接入说明</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="Cocos2dx/Axmol引擎接入说明" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#第1步指定maven仓库">第1步：指定Maven仓库</a></li>
+        <li><a href="#第2步引入gamesdk依赖">第2步：引入GameSDK依赖</a></li>
+        <li><a href="#第3步初始化库文件">第3步：初始化库文件</a></li>
+        <li><a href="#第4步使用对应功能">第4步：使用对应功能</a></li>
+        <li><a href="#功能库列表">功能库列表</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

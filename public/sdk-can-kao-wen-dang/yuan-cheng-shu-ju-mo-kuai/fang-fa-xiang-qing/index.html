@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  方法详情
+  
+  #
+  
+
+
+  方法详情
+  
+  #
+  
+
+
+  postUserData
+  
+  #
+  
+
+上传用户的数据到远端服务器。
+Cocos2dx:
+void postUserData(RemoteDataSdkNoParamCallback callback, const std::string&amp; uid, const std::string&amp; userData, const std::string &amp;properties, const RankData&amp; rankData );
+Unity:
+public static void PostUserData(GameSdkNoneParamVoidCallback callback, string uid, string data, string properties, string name, string avatar, Dictionary&lt;string, string&gt; rankparams)
+
+  返回值
+  
+  #
+  
+
+无
+
+  参数值
+  
+  #
+  
+
+参数名参数描述callback一个 无参数的函数，用于上传用户数据完成后的回调uid一个string值，表示该用户的uid值。如果是首次上传或删除后首次上传，该用户尚未被分配uid，应上传&#34;&#34;。userData/data一个string值，表示你要存储的用户数据字符串。properties一个string值，格式为一个json字符串。表示该用户的个人属性。rankData一个自定义的RankData结构体，用于存储用户的昵称、头像和排名需要的数据。仅Cocos2dx版本使用，其结构定义为：struct RankData {
+    std::map&#x3C;std::string, std::string&gt; ranks;
+    std::string avatar = &#34;&#34;;
+    std::string name = &#34;&#34;;
+};
+name一个string值，表示用户的昵称。仅Unity版本使用。avatar一个string值，表示用户的头像。仅Unity版本使用rankparams一个dictionary对象，表示进行排序时使用的参数
+
+  getUserDataByUid
+  
+  #
+  
+
+使用uid从远端获取用户数据。
+Cocos2dx:
+void getUserDataByUid(RemoteDataSdkNoParamCallback callback, RemoteDataSdkIntParamCallback failedCallback, const std::string&amp; uid);
+Unity:
+public static void GetUserDataByUid(GameSdkNoneParamVoidCallback callback, GameSdkIntParamVoidCallback failedCallback, string uid)
+
+  返回值
+  
+  #
+  
+
+无">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="方法详情">
+  <meta property="og:description" content="方法详情#方法详情#postUserData#上传用户的数据到远端服务器。
+Cocos2dx:
+void postUserData(RemoteDataSdkNoParamCallback callback, const std::string&amp; uid, const std::string&amp; userData, const std::string &amp;properties, const RankData&amp; rankData ); Unity:
+public static void PostUserData(GameSdkNoneParamVoidCallback callback, string uid, string data, string properties, string name, string avatar, Dictionary&lt;string, string&gt; rankparams) 返回值#无
+参数值#参数名参数描述callback一个 无参数的函数，用于上传用户数据完成后的回调uid一个string值，表示该用户的uid值。如果是首次上传或删除后首次上传，该用户尚未被分配uid，应上传&#34;&#34;。userData/data一个string值，表示你要存储的用户数据字符串。properties一个string值，格式为一个json字符串。表示该用户的个人属性。rankData一个自定义的RankData结构体，用于存储用户的昵称、头像和排名需要的数据。仅Cocos2dx版本使用，其结构定义为：
+struct RankData {std::map&lt;std::string, std::string&gt; ranks;std::string avatar = &#34;&#34;;std::string name = &#34;&#34;;};name一个string值，表示用户的昵称。仅Unity版本使用。avatar一个string值，表示用户的头像。仅Unity版本使用rankparams一个dictionary对象，表示进行排序时使用的参数getUserDataByUid#使用uid从远端获取用户数据。
+Cocos2dx:
+void getUserDataByUid(RemoteDataSdkNoParamCallback callback, RemoteDataSdkIntParamCallback failedCallback, const std::string&amp; uid); Unity:
+public static void GetUserDataByUid(GameSdkNoneParamVoidCallback callback, GameSdkIntParamVoidCallback failedCallback, string uid) 返回值#无">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>方法详情 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="active">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>方法详情</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#方法详情-1">方法详情</a>
+          <ul>
+            <li><a href="#postuserdata">postUserData</a></li>
+            <li><a href="#getuserdatabyuid">getUserDataByUid</a></li>
+            <li><a href="#getuserdatabyopenid">getUserDataByOpenId</a></li>
+            <li><a href="#getrankdata">getRankData</a></li>
+            <li><a href="#geteventstatus">getEventStatus</a></li>
+            <li><a href="#getuid">getUid</a></li>
+            <li><a href="#getopenid">getOpenId</a></li>
+            <li><a href="#getintvalue">getIntValue</a></li>
+            <li><a href="#getlongvalue">getLongValue</a></li>
+            <li><a href="#getdoublevalue">getDoubleValue</a></li>
+            <li><a href="#getboolvalue">getBoolValue</a></li>
+            <li><a href="#getstringvalue">getStringValue</a></li>
+            <li><a href="#getproperty">getProperty</a></li>
+            <li><a href="#deleteuserdata">deleteUserData</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="方法详情">
+  方法详情
+  
+  <a class="anchor" href="#%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h1>
+<h2 id="方法详情-1">
+  方法详情
+  
+  <a class="anchor" href="#%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85-1">#</a>
+  
+</h2>
+<h3 id="postuserdata">
+  postUserData
+  
+  <a class="anchor" href="#postuserdata">#</a>
+  
+</h3>
+<p>上传用户的数据到远端服务器。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">postUserData</span>(RemoteDataSdkNoParamCallback callback, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> uid, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> userData, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string <span style="color:#f92672">&amp;</span>properties, <span style="color:#66d9ef">const</span> RankData<span style="color:#f92672">&amp;</span> rankData );
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> PostUserData(GameSdkNoneParamVoidCallback callback, <span style="color:#66d9ef">string</span> uid, <span style="color:#66d9ef">string</span> data, <span style="color:#66d9ef">string</span> properties, <span style="color:#66d9ef">string</span> name, <span style="color:#66d9ef">string</span> avatar, Dictionary&lt;<span style="color:#66d9ef">string</span>, <span style="color:#66d9ef">string</span>&gt; rankparams)
+</span></span></code></pre></div><h4 id="返回值">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc">#</a>
+  
+</h4>
+<table><thead><tr><th>参数名</th><th>参数描述</th></tr></thead><tbody><tr><td>callback</td><td>一个 无参数的函数，用于上传用户数据完成后的回调</td></tr><tr><td>uid</td><td>一个string值，表示该用户的uid值。如果是首次上传或删除后首次上传，该用户尚未被分配uid，应上传""。</td></tr><tr><td>userData/data</td><td>一个string值，表示你要存储的用户数据字符串。</td></tr><tr><td>properties</td><td>一个string值，格式为一个json字符串。表示该用户的个人属性。</td></tr><tr><td>rankData</td><td><p>一个自定义的RankData结构体，用于存储用户的昵称、头像和排名需要的数据。仅Cocos2dx版本使用，其结构定义为：</p><pre class="language-cpp"><code class="lang-cpp">struct RankData {
+    std::map&#x3C;std::string, std::string> ranks;
+    std::string avatar = "";
+    std::string name = "";
+};
+</code></pre></td></tr><tr><td>name</td><td>一个string值，表示用户的昵称。仅Unity版本使用。</td></tr><tr><td>avatar</td><td>一个string值，表示用户的头像。仅Unity版本使用</td></tr><tr><td>rankparams</td><td>一个dictionary对象，表示进行排序时使用的参数</td></tr></tbody></table>
+<h3 id="getuserdatabyuid">
+  getUserDataByUid
+  
+  <a class="anchor" href="#getuserdatabyuid">#</a>
+  
+</h3>
+<p>使用uid从远端获取用户数据。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">getUserDataByUid</span>(RemoteDataSdkNoParamCallback callback, RemoteDataSdkIntParamCallback failedCallback, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> uid);
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> GetUserDataByUid(GameSdkNoneParamVoidCallback callback, GameSdkIntParamVoidCallback failedCallback, <span style="color:#66d9ef">string</span> uid)
+</span></span></code></pre></div><h4 id="返回值-1">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-1">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-1">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-1">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>callback</td>
+          <td>一个无参数函数，用于获取用户数据完成后的回调</td>
+      </tr>
+      <tr>
+          <td>failedCallback</td>
+          <td>一个(int)类型的回调函数，用于表示获取用户数据失败时的回调。其中的int表示错误代码。</td>
+      </tr>
+      <tr>
+          <td>uid</td>
+          <td>一个string值，表示你要获取的用户的uid值。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getuserdatabyopenid">
+  getUserDataByOpenId
+  
+  <a class="anchor" href="#getuserdatabyopenid">#</a>
+  
+</h3>
+<p>使用指定登录方式的OpenId从远端获取用户数据。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> getUserDataByOpenId(RemoteDataSdkNoParamCallback callback, RemoteDataSdkIntParamCallback failedCallback,  LoginType loginType, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> openId)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> GetUserDataByOpenId(GameSdkNoneParamVoidCallback callback, GameSdkIntParamVoidCallback failedCallback, <span style="color:#66d9ef">int</span> loginType, <span style="color:#66d9ef">string</span> openId)
+</span></span></code></pre></div><h4 id="返回值-2">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-2">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-2">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-2">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>callback</td>
+          <td>一个无参数函数，用于获取用户数据完成后的回调</td>
+      </tr>
+      <tr>
+          <td>failedCallback</td>
+          <td>一个(int)类型的回调函数，用于表示获取用户数据失败时的回调。其中的int表示错误代码。</td>
+      </tr>
+      <tr>
+          <td>loginType</td>
+          <td>一个LoginType类型的参数，表示所指定的登录方式。其中1为Facebook，2为google。</td>
+      </tr>
+      <tr>
+          <td>openId</td>
+          <td>一个string值，表示你要获取的用户在这种登陆方式下的openId。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getrankdata">
+  getRankData
+  
+  <a class="anchor" href="#getrankdata">#</a>
+  
+</h3>
+<p>获取排名数据。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> getRankData(RemoteDataSdkStringParamCallback callback, RemoteDataSdkIntParamCallback failedCallback, <span style="color:#66d9ef">int</span> page, <span style="color:#66d9ef">int</span> pageSize, <span style="color:#66d9ef">bool</span> isLocal)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> GetRankData(GameSdkStringParamVoidCallback callback, GameSdkIntParamVoidCallback failedcallback, <span style="color:#66d9ef">int</span> page, <span style="color:#66d9ef">int</span> pageSize, <span style="color:#66d9ef">bool</span> isLocal)
+</span></span></code></pre></div><h4 id="返回值-3">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-3">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-3">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-3">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>callback</td>
+          <td>一个 (string)类型的回调函数，用于获取用户数据完成后的回调</td>
+      </tr>
+      <tr>
+          <td>failedCallback</td>
+          <td>一个(int)类型的回调函数，用于表示获取用户数据失败时的回调。其中的int表示错误代码。</td>
+      </tr>
+      <tr>
+          <td>page</td>
+          <td>一个int值，表示要获取的页数。</td>
+      </tr>
+      <tr>
+          <td>pageSize</td>
+          <td>一个int值，表示每页需要包含多少排名数据。</td>
+      </tr>
+      <tr>
+          <td>isLocal</td>
+          <td>一个bool值，表示是否是本地榜单</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="geteventstatus">
+  getEventStatus
+  
+  <a class="anchor" href="#geteventstatus">#</a>
+  
+</h3>
+<p>获取活动详情。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> getEventStatus(RemoteDataSdkStringParamCallback callback, RemoteDataSdkIntParamCallback failedCallback)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> GetEventStatus(GameSdkStringParamVoidCallback callback, GameSdkIntParamVoidCallback failedcallback)
+</span></span></code></pre></div><h4 id="返回值-4">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-4">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-4">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-4">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>callback</td>
+          <td>一个(string)类型的回调函数，用于获取用户数据完成后的回调。</td>
+      </tr>
+      <tr>
+          <td>failedCallback</td>
+          <td>一个(int)类型的回调函数，用于表示获取用户数据失败时的回调。其中的int表示错误代码。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getuid">
+  getUid
+  
+  <a class="anchor" href="#getuid">#</a>
+  
+</h3>
+<p>从服务器返回的数据中获取用户的的Uid。你需要在从服务器获取用户数据后调用此方法。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getUid()
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetUid()
+</span></span></code></pre></div><h4 id="返回值-5">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-5">#</a>
+  
+</h4>
+<p>一个string值，表示当前用户在服务器上的Uid。</p>
+<h4 id="参数值-5">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-5">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="getopenid">
+  getOpenId
+  
+  <a class="anchor" href="#getopenid">#</a>
+  
+</h3>
+<p>从服务器返回的数据中获取用户指定登陆方式的OpenId。你需要在从服务器获取用户数据后调用此方法。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getOpenId(LoginType loginType)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetOpenId(<span style="color:#66d9ef">int</span> loginType)
+</span></span></code></pre></div><h4 id="返回值-6">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-6">#</a>
+  
+</h4>
+<p>一个string值，表示当前用户的指定登陆方式的OpenId。</p>
+<h4 id="参数值-6">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-6">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>loginType</td>
+          <td>一个LoginType类型的参数，表示要获取OpenId的登录方式。其中1为Facebook，2为Google。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getintvalue">
+  getIntValue
+  
+  <a class="anchor" href="#getintvalue">#</a>
+  
+</h3>
+<p>从服务器返回的数据中获取Int值。你需要在从服务器获取用户数据后调用此方法。</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> getIntValue(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">int</span> GetIntValue(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-7">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-7">#</a>
+  
+</h4>
+<p>一个int值，表示要获取的值</p>
+<h4 id="参数值-7">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-7">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>key</td>
+          <td>一个string类型的参数，表示要获取的值对应的键。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getlongvalue">
+  getLongValue
+  
+  <a class="anchor" href="#getlongvalue">#</a>
+  
+</h3>
+<p>从服务器返回的数据中获取long值。你需要在从服务器获取用户数据后调用此方法。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">long</span> getLongValue(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">long</span> GetLongValue(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-8">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-8">#</a>
+  
+</h4>
+<p>一个long值，表示要获取的值</p>
+<h4 id="参数值-8">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-8">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>key</td>
+          <td>一个string类型的参数，表示要获取的值对应的键。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getdoublevalue">
+  getDoubleValue
+  
+  <a class="anchor" href="#getdoublevalue">#</a>
+  
+</h3>
+<p>从服务器返回的数据中获取double值。你需要在从服务器获取用户数据后调用此方法。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">double</span> getDoubleValue(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">double</span> GetDoubleValue(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-9">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-9">#</a>
+  
+</h4>
+<p>一个double值，表示要获取的值</p>
+<h4 id="参数值-9">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-9">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>key</td>
+          <td>一个string类型的参数，表示要获取的值对应的键。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getboolvalue">
+  getBoolValue
+  
+  <a class="anchor" href="#getboolvalue">#</a>
+  
+</h3>
+<p>从服务器返回的数据中获取bool值。你需要在从服务器获取用户数据后调用此方法。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> getBoolValue(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">bool</span> GetBoolValue(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-10">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-10">#</a>
+  
+</h4>
+<p>一个bool值，表示要获取的值</p>
+<h4 id="参数值-10">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-10">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>key</td>
+          <td>一个string类型的参数，表示要获取的值对应的键。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getstringvalue">
+  getStringValue
+  
+  <a class="anchor" href="#getstringvalue">#</a>
+  
+</h3>
+<p>从服务器返回的数据中获取string值。你需要在从服务器获取用户数据后调用此方法。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getStringValue(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetStringValue(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-11">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-11">#</a>
+  
+</h4>
+<p>一个string值，表示要获取的值</p>
+<h4 id="参数值-11">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-11">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>key</td>
+          <td>一个string类型的参数，表示要获取的值对应的键。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getproperty">
+  getProperty
+  
+  <a class="anchor" href="#getproperty">#</a>
+  
+</h3>
+<p>从服务器返回的数据中的property中获取某个string值。你需要在从服务器获取用户数据后调用此方法。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getProperty(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetProperty(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-12">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-12">#</a>
+  
+</h4>
+<p>一个string值，表示要获取的property属性。</p>
+<h4 id="参数值-12">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-12">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>key</td>
+          <td>一个string类型的参数，表示要获取的值对应的键。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="deleteuserdata">
+  deleteUserData
+  
+  <a class="anchor" href="#deleteuserdata">#</a>
+  
+</h3>
+<p>从服务器删除指定Uid的所有数据。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> deleteUserData(RemoteDataSdkNoParamCallback callback, RemoteDataSdkIntParamCallback failedCallback, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> uid)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> DeleteUserData(GameSdkNoneParamVoidCallback callback, GameSdkIntParamVoidCallback failedcallback, <span style="color:#66d9ef">string</span> uid)
+</span></span></code></pre></div><h4 id="返回值-13">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-13">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-13">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-13">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>callback</td>
+          <td>一个无参数的回调，用于获取用户数据完成后的回调</td>
+      </tr>
+      <tr>
+          <td>failedCallback</td>
+          <td>一个(int)参数的回调，用于表示获取用户数据失败时的回调。其中的int表示错误代码。</td>
+      </tr>
+      <tr>
+          <td>uid</td>
+          <td>一个string值，表示要删除的uid</td>
+      </tr>
+  </tbody>
+</table>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="远程数据模块" />
+        <span>远程数据模块</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="flex align-center book-icon">
+        <span>接入说明</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="接入说明" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#方法详情-1">方法详情</a>
+          <ul>
+            <li><a href="#postuserdata">postUserData</a></li>
+            <li><a href="#getuserdatabyuid">getUserDataByUid</a></li>
+            <li><a href="#getuserdatabyopenid">getUserDataByOpenId</a></li>
+            <li><a href="#getrankdata">getRankData</a></li>
+            <li><a href="#geteventstatus">getEventStatus</a></li>
+            <li><a href="#getuid">getUid</a></li>
+            <li><a href="#getopenid">getOpenId</a></li>
+            <li><a href="#getintvalue">getIntValue</a></li>
+            <li><a href="#getlongvalue">getLongValue</a></li>
+            <li><a href="#getdoublevalue">getDoubleValue</a></li>
+            <li><a href="#getboolvalue">getBoolValue</a></li>
+            <li><a href="#getstringvalue">getStringValue</a></li>
+            <li><a href="#getproperty">getProperty</a></li>
+            <li><a href="#deleteuserdata">deleteUserData</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

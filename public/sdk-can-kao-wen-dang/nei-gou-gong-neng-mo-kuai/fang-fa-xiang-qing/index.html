@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  方法详情
+  
+  #
+  
+
+
+  公开方法详情
+  
+  #
+  
+
+
+  isReady
+  
+  #
+  
+
+判断SDK是否已经与GooglePlay建立连接，准备就绪。
+Cocos2dx:
+bool isReady();
+Unity:
+public static bool IsReady()
+
+  返回值
+  
+  #
+  
+
+一个bool值，为true时表示SDK已经与GooglePlay建立了连接，你可以进行购买；为false时表示SDK尚未与GooglePlay建立连接，你需要在购买前首先建立连接。
+
+  参数值
+  
+  #
+  
+
+无
+
+  setProductIds
+  
+  #
+  
+
+设置消耗型商品、非消耗型商品和订阅类商品的产品id。
+Cocos2dx:
+void setProductIds(const std::vector&lt;std::string&gt;&amp; consumeIds, const std::vector&lt;std::string&gt;&amp; nonConsumeIds , const std::vector&lt;std::string&gt;&amp; subscribeIds)
+Unity:
+public static void SetProductIds(HashSet&lt;string&gt; consumeIds, HashSet&lt;string&gt; nonConsumeIds, HashSet&lt;string&gt; subscribeIds)
+
+  返回值
+  
+  #
+  
+
+无
+
+  参数值
+  
+  #
+  
+
+
+  
+      
+          参数名称
+          参数描述
+      
+  
+  
+      
+          consumeIds
+          一个字符串数组/哈希集合变量，表示要设置的消耗型商品id
+      
+      
+          nonConsumeIds
+          一个字符串数组/哈希集合变量，表示要设置的非消耗型商品id
+      
+      
+          subscribeIds
+          一个字符串数组/哈希集合变量，表示要设置的订阅类商品id
+      
+  
+
+
+  queryInappProductDetails
+  
+  #
+  
+
+查询应用内商品的详细信息。在进行进一步操作前，你应该使用此方法从GooglePlay获取商品详情信息。
+Cocos2dx:
+void queryInappProductDetails(const BillingSdkNoParamCallback&amp; successCallback = nullptr, const BillingSdkIntParamCallback&amp; failCallback = nullptr)
+Unity:">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="方法详情">
+  <meta property="og:description" content="方法详情#公开方法详情#isReady#判断SDK是否已经与GooglePlay建立连接，准备就绪。
+Cocos2dx:
+bool isReady(); Unity:
+public static bool IsReady() 返回值#一个bool值，为true时表示SDK已经与GooglePlay建立了连接，你可以进行购买；为false时表示SDK尚未与GooglePlay建立连接，你需要在购买前首先建立连接。
+参数值#无
+setProductIds#设置消耗型商品、非消耗型商品和订阅类商品的产品id。
+Cocos2dx:
+void setProductIds(const std::vector&lt;std::string&gt;&amp; consumeIds, const std::vector&lt;std::string&gt;&amp; nonConsumeIds , const std::vector&lt;std::string&gt;&amp; subscribeIds) Unity:
+public static void SetProductIds(HashSet&lt;string&gt; consumeIds, HashSet&lt;string&gt; nonConsumeIds, HashSet&lt;string&gt; subscribeIds) 返回值#无
+参数值#参数名称 参数描述 consumeIds 一个字符串数组/哈希集合变量，表示要设置的消耗型商品id nonConsumeIds 一个字符串数组/哈希集合变量，表示要设置的非消耗型商品id subscribeIds 一个字符串数组/哈希集合变量，表示要设置的订阅类商品id queryInappProductDetails#查询应用内商品的详细信息。在进行进一步操作前，你应该使用此方法从GooglePlay获取商品详情信息。
+Cocos2dx:
+void queryInappProductDetails(const BillingSdkNoParamCallback&amp; successCallback = nullptr, const BillingSdkIntParamCallback&amp; failCallback = nullptr) Unity:">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>方法详情 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="active">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>方法详情</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#公开方法详情">公开方法详情</a>
+          <ul>
+            <li><a href="#isready">isReady</a></li>
+            <li><a href="#setproductids">setProductIds</a></li>
+            <li><a href="#queryinappproductdetails">queryInappProductDetails</a></li>
+            <li><a href="#querysubsproductdetails">querySubsProductDetails</a></li>
+            <li><a href="#restoreinapppurchase">restoreInappPurchase</a></li>
+            <li><a href="#restoresubspurchase">restoreSubsPurchase</a></li>
+            <li><a href="#purchase">purchase</a></li>
+            <li><a href="#consume">consume</a></li>
+            <li><a href="#getsubscribeexpirestimeinmillis">getSubscribeExpiresTimeInMillis</a></li>
+            <li><a href="#getdescription">getDescription</a></li>
+            <li><a href="#getlocalprice">getLocalPrice</a></li>
+            <li><a href="#getcurrencycode">getCurrencyCode</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="方法详情">
+  方法详情
+  
+  <a class="anchor" href="#%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h1>
+<h2 id="公开方法详情">
+  公开方法详情
+  
+  <a class="anchor" href="#%e5%85%ac%e5%bc%80%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h2>
+<h3 id="isready">
+  isReady
+  
+  <a class="anchor" href="#isready">#</a>
+  
+</h3>
+<p>判断SDK是否已经与GooglePlay建立连接，准备就绪。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">isReady</span>();
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">bool</span> IsReady()
+</span></span></code></pre></div><h4 id="返回值">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc">#</a>
+  
+</h4>
+<p>一个bool值，为true时表示SDK已经与GooglePlay建立了连接，你可以进行购买；为false时表示SDK尚未与GooglePlay建立连接，你需要在购买前首先建立连接。</p>
+<h4 id="参数值">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="setproductids">
+  setProductIds
+  
+  <a class="anchor" href="#setproductids">#</a>
+  
+</h3>
+<p>设置消耗型商品、非消耗型商品和订阅类商品的产品id。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> setProductIds(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;&amp;</span> consumeIds, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;&amp;</span> nonConsumeIds , <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;&amp;</span> subscribeIds)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> SetProductIds(HashSet&lt;<span style="color:#66d9ef">string</span>&gt; consumeIds, HashSet&lt;<span style="color:#66d9ef">string</span>&gt; nonConsumeIds, HashSet&lt;<span style="color:#66d9ef">string</span>&gt; subscribeIds)
+</span></span></code></pre></div><h4 id="返回值-1">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-1">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-1">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-1">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>consumeIds</td>
+          <td>一个字符串数组/哈希集合变量，表示要设置的消耗型商品id</td>
+      </tr>
+      <tr>
+          <td>nonConsumeIds</td>
+          <td>一个字符串数组/哈希集合变量，表示要设置的非消耗型商品id</td>
+      </tr>
+      <tr>
+          <td>subscribeIds</td>
+          <td>一个字符串数组/哈希集合变量，表示要设置的订阅类商品id</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="queryinappproductdetails">
+  queryInappProductDetails
+  
+  <a class="anchor" href="#queryinappproductdetails">#</a>
+  
+</h3>
+<p>查询应用内商品的详细信息。在进行进一步操作前，你应该使用此方法从GooglePlay获取商品详情信息。</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> queryInappProductDetails(<span style="color:#66d9ef">const</span> BillingSdkNoParamCallback<span style="color:#f92672">&amp;</span> successCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>, <span style="color:#66d9ef">const</span> BillingSdkIntParamCallback<span style="color:#f92672">&amp;</span> failCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> QueryInappProductDetails(GameSdkNoneParamVoidCallback successCallback, GameSdkIntParamVoidCallback failCallback)
+</span></span></code></pre></div><h4 id="返回值-2">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-2">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-2">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-2">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>successCallback</td>
+          <td>一个预先定义的无参数函数，表示查询应用内商品成功后要执行的回调</td>
+      </tr>
+      <tr>
+          <td>failCallback</td>
+          <td>一个预先定义的(int)函数，表示查询应用内商品失败后要执行的回调。其中的int参数表示错误代码，你可以参考：
+  <a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode</a></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="querysubsproductdetails">
+  querySubsProductDetails
+  
+  <a class="anchor" href="#querysubsproductdetails">#</a>
+  
+</h3>
+<p>查询应用内订阅的详细信息。在进一步操作前，你应该使用此方法从GooglePlay获取订阅详情信息。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> querySubsProductDetails(<span style="color:#66d9ef">const</span> BillingSdkNoParamCallback<span style="color:#f92672">&amp;</span> successCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>, <span style="color:#66d9ef">const</span> BillingSdkIntParamCallback<span style="color:#f92672">&amp;</span> failCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span> <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> QuerySubsProductDetails(GameSdkNoneParamVoidCallback successCallback, GameSdkIntParamVoidCallback failCallback)
+</span></span></code></pre></div><h4 id="返回值-3">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-3">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-3">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-3">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>successCallback</td>
+          <td>一个预先定义的无参数函数，表示查询应用内订阅成功后要执行的回调</td>
+      </tr>
+      <tr>
+          <td>failCallback</td>
+          <td>一个预先定义的(int)函数，表示查询应用内订阅失败后要执行的回调。其中的int参数表示错误代码，你可以参考：
+  <a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode</a></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="restoreinapppurchase">
+  restoreInappPurchase
+  
+  <a class="anchor" href="#restoreinapppurchase">#</a>
+  
+</h3>
+<p>恢复应用内的商品购买</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> restoreInappPurchase(<span style="color:#66d9ef">const</span> BillingSdkStringAndStringsParamsCallback<span style="color:#f92672">&amp;</span> successCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>, <span style="color:#66d9ef">const</span> BillingSdkStringAndIntParamsCallback<span style="color:#f92672">&amp;</span> failCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> RestoreInappPurchase(GameSdkStringStringParamVoidCallback successCallback, GameSdkStringIntParamVoidCallback failCallback)
+</span></span></code></pre></div><h4 id="返回值-4">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-4">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-4">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-4">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>successCallback</td>
+          <td><p>一个预先定义的(string,string)函数，表示恢复购买成功后要执行的回调。其中的<br>1. 第一个string参数表示恢复购买成功的商品id。<br>2. 第二个string参数表示恢复购买成功的商品对应的订单id</p></td>
+      </tr>
+      <tr>
+          <td>failCallback</td>
+          <td><p>一个预先定义的(string,int)函数，表示恢复购买失败后要执行的回调。其中的</p><ol><li>string参数表示恢复购买失败的商品id</li><li>int参数表示错误代码，你可以参考：<a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">
+  <a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode</a></a></li></ol></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="restoresubspurchase">
+  restoreSubsPurchase
+  
+  <a class="anchor" href="#restoresubspurchase">#</a>
+  
+</h3>
+<p>恢复应用内的订阅购买</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> restoreSubsPurchase(<span style="color:#66d9ef">const</span> BillingSdkStringAndStringsParamsCallback<span style="color:#f92672">&amp;</span> successCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>, <span style="color:#66d9ef">const</span> BillingSdkStringAndIntParamsCallback<span style="color:#f92672">&amp;</span> failCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> RestoreSubsPurchase(GameSdkStringStringParamVoidCallback successCallback, GameSdkStringIntParamVoidCallback failCallback)
+</span></span></code></pre></div><p>返回值</p>
+<p>无</p>
+<p>参数值</p>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>successCallback</td>
+          <td><p>一个预先定义的(string,string)函数，表示恢复购买成功后要执行的回调。其中的<br>1. 第一个string参数表示恢复购买成功的商品id。<br>2. 第二个string参数表示恢复购买成功的商品对应的订单id</p></td>
+      </tr>
+      <tr>
+          <td>failCallback</td>
+          <td><p>一个预先定义的(string,int)函数，表示恢复购买失败后要执行的回调。其中的</p><ol><li>string参数表示恢复购买的订阅类商品id</li><li>int参数表示错误代码，你可以参考：<a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">
+  <a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode</a></a></li></ol></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="purchase">
+  purchase
+  
+  <a class="anchor" href="#purchase">#</a>
+  
+</h3>
+<p>购买某个商品</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> purchase(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> productId, <span style="color:#66d9ef">const</span> BillingSdkStringAndStringsParamsCallback<span style="color:#f92672">&amp;</span> successCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>, <span style="color:#66d9ef">const</span> BillingSdkStringAndIntParamsCallback<span style="color:#f92672">&amp;</span> failCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> Purchase(<span style="color:#66d9ef">string</span> productId, GameSdkStringStringParamVoidCallback successCallback, GameSdkStringIntParamVoidCallback failCallback)
+</span></span></code></pre></div><h4 id="返回值-5">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-5">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值x20">
+  参数值 
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bcx20">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>productId</td>
+          <td>一个string值，表示要购买的商品id</td>
+      </tr>
+      <tr>
+          <td>successCallback</td>
+          <td><p>一个预先定义的(string,string)函数，表示购买成功后要执行的回调。其中的<br>1. 第一个string参数表示购买成功的商品id。<br>2. 第二个string参数表示购买成功的商品对应的订单id</p></td>
+      </tr>
+      <tr>
+          <td>failCallback</td>
+          <td><p>一个(string,int)函数，表示购买成功后要执行的回调。其中的</p><ol><li>string参数表示购买的商品id</li><li>int参数表示错误代码，你可以参考：<a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">
+  <a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode</a></a></li></ol></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="consume">
+  consume
+  
+  <a class="anchor" href="#consume">#</a>
+  
+</h3>
+<p>消耗某个商品</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> consume(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> productId, <span style="color:#66d9ef">const</span> BillingSdkStringParamCallback<span style="color:#f92672">&amp;</span> successCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>, <span style="color:#66d9ef">const</span> BillingSdkStringAndIntParamsCallback<span style="color:#f92672">&amp;</span> failCallback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> Consume(<span style="color:#66d9ef">string</span> productId, GameSdkStringParamVoidCallback successCallback, GameSdkStringIntParamVoidCallback failCallback)
+</span></span></code></pre></div><h4 id="返回值-6">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-6">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-5">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-5">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>productId</td>
+          <td>一个string值，表示要购买的商品id</td>
+      </tr>
+      <tr>
+          <td>successCallback</td>
+          <td>一个(string)函数，表示购买成功后要执行的回调。其中的string参数表示购买成功的商品id。</td>
+      </tr>
+      <tr>
+          <td>failCallback</td>
+          <td><p>一个(string,int)函数，表示购买成功后要执行的回调。其中的</p><ol><li>string参数表示购买的商品id</li><li>int参数表示错误代码，你可以参考：<a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">
+  <a href="https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode">https://developer.android.com/reference/com/android/billingclient/api/BillingClient.BillingResponseCode</a></a></li></ol></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getsubscribeexpirestimeinmillis">
+  getSubscribeExpiresTimeInMillis
+  
+  <a class="anchor" href="#getsubscribeexpirestimeinmillis">#</a>
+  
+</h3>
+<p>获取订阅类商品的过期时间(毫秒)</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">long</span> getSubscribeExpiresTimeInMillis(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> productId)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">long</span> GetSubscribeExpiresTimeInMillis(<span style="color:#66d9ef">string</span> productId)
+</span></span></code></pre></div><h4 id="返回值-7">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-7">#</a>
+  
+</h4>
+<p>一个long值，表示你要获取的订阅类商品的过期时间</p>
+<h4 id="参数值-6">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-6">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>productId</td>
+          <td>一个string值，表示要获取过期时间的订阅类商品id</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getdescription">
+  getDescription
+  
+  <a class="anchor" href="#getdescription">#</a>
+  
+</h3>
+<p>获取指定商品的对应描述</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getDescription(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> productId)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetDescription(<span style="color:#66d9ef">string</span> productId)
+</span></span></code></pre></div><h4 id="返回值-8">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-8">#</a>
+  
+</h4>
+<p>一个string值，表示你要获取的指定商品的描述字符串</p>
+<h4 id="参数值-7">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-7">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>productId</td>
+          <td>一个string值，表示要获取描述的商品id</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getlocalprice">
+  getLocalPrice
+  
+  <a class="anchor" href="#getlocalprice">#</a>
+  
+</h3>
+<p>获取商品id的本地价格字符串</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getLocalPrice(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> productId, <span style="color:#66d9ef">bool</span> needSymbol)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetLocalPrice(<span style="color:#66d9ef">string</span> productId, <span style="color:#66d9ef">bool</span> needSymbol)
+</span></span></code></pre></div><h4 id="返回值-9">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-9">#</a>
+  
+</h4>
+<p>一个string值，表示你要获取的指定商品的本地价格字符串</p>
+<h4 id="参数值-8">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-8">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>productId</td>
+          <td>一个string值，表示要获取本地价格字符串的商品id</td>
+      </tr>
+      <tr>
+          <td>needSymbol</td>
+          <td>一个bool值，表示是否需要货币符号。为true时返回的字符串附带货币符号，否则仅为数字格式的字符串。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getcurrencycode">
+  getCurrencyCode
+  
+  <a class="anchor" href="#getcurrencycode">#</a>
+  
+</h3>
+<p>获取用户的三位本地货币代码，在获取商品详情后使用</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getCurrencyCode()
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetCurrencyCode()
+</span></span></code></pre></div><h4 id="返回值-10">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-10">#</a>
+  
+</h4>
+<p>一个string值，表示用户的三位本地货币代码，符合ISO 4217标准。</p>
+<h4 id="参数值-9">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-9">#</a>
+  
+</h4>
+<p>无</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="内购功能模块" />
+        <span>内购功能模块</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="flex align-center book-icon">
+        <span>接入说明</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="接入说明" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#公开方法详情">公开方法详情</a>
+          <ul>
+            <li><a href="#isready">isReady</a></li>
+            <li><a href="#setproductids">setProductIds</a></li>
+            <li><a href="#queryinappproductdetails">queryInappProductDetails</a></li>
+            <li><a href="#querysubsproductdetails">querySubsProductDetails</a></li>
+            <li><a href="#restoreinapppurchase">restoreInappPurchase</a></li>
+            <li><a href="#restoresubspurchase">restoreSubsPurchase</a></li>
+            <li><a href="#purchase">purchase</a></li>
+            <li><a href="#consume">consume</a></li>
+            <li><a href="#getsubscribeexpirestimeinmillis">getSubscribeExpiresTimeInMillis</a></li>
+            <li><a href="#getdescription">getDescription</a></li>
+            <li><a href="#getlocalprice">getLocalPrice</a></li>
+            <li><a href="#getcurrencycode">getCurrencyCode</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

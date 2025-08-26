@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="广告功能模块提供广告的加载和展示功能。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="广告功能模块">
+  <meta property="og:description" content="广告功能模块提供广告的加载和展示功能。">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="website">
+<title>广告功能模块 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<link rel="alternate" type="application/rss+xml" href="http://localhost:53897/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/index.xml" title="上海襄翼-游戏SDK文档" />
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-section book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="active">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>广告功能模块</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#广告功能模块">广告功能模块</a>
+      <ul>
+        <li><a href="#初始化">初始化</a>
+          <ul>
+            <li><a href="#init">init</a></li>
+            <li><a href="#init-1">init</a></li>
+          </ul>
+        </li>
+        <li><a href="#公开方法">公开方法</a>
+          <ul>
+            <li><a href="#激励广告方法">激励广告方法</a></li>
+            <li><a href="#全屏广告方法">全屏广告方法</a></li>
+            <li><a href="#横屏广告方法">横屏广告方法</a></li>
+            <li><a href="#开屏广告方法">开屏广告方法</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="广告功能模块">
+  广告功能模块
+  
+  <a class="anchor" href="#%e5%b9%bf%e5%91%8a%e5%8a%9f%e8%83%bd%e6%a8%a1%e5%9d%97">#</a>
+  
+</h1>
+<p>广告功能模块支持如下两种GameSDK功能库，以提供不同的广告聚合支持：</p>
+<table><thead><tr><th width="135">功能库</th><th>Gradle依赖项</th><th width="104">最新版本</th><th>说明</th></tr></thead><tbody><tr><td>Admob Ads</td><td>com.shxysoft.gamesdk:gamesdk-ads-admobadapter</td><td>2.2.0</td><td>提供Admob广告聚合支持</td></tr><tr><td>Max Ads</td><td>com.shxysoft.gamesdk:gamesdk-ads-maxadapter</td><td>1.2.0</td><td>提供Max广告聚合支持</td></tr><tr><td>Admob Waterfall Ads 4.0</td><td>com.shxysoft.gamesdk:gamesdk-ads-admobwaterfalladapter</td><td>1.1.3</td><td>提供Admob自定义瀑布流广告聚合支持</td></tr></tbody></table>
+<blockquote class="book-hint default">
+  
+本广告功能模块对应的方法类为 com.shxysoft.gamesdk.core.ad.AdSdk&#x20;
+
+</blockquote>
+
+<h2 id="初始化">
+  初始化
+  
+  <a class="anchor" href="#%e5%88%9d%e5%a7%8b%e5%8c%96">#</a>
+  
+</h2>
+<h3 id="init">
+  init
+  
+  <a class="anchor" href="#init">#</a>
+  
+</h3>
+<blockquote class="book-hint default">
+  
+此方法适用于Admob Ads和Max Ads，不适用于Admob Waterfall Ads
+
+</blockquote>
+
+<p>初始化Ad SDK。推荐在Java的Activity类中的onCreate()方法中进行调用。</p>
+<p>Ad SDK目前使用如下逻辑进行debug控制：</p>
+<ol>
+<li>debug模式为true，广告id替换为测试广告id，不显示Ad Inspector；</li>
+<li>debug模式为false，对于符合testSignatureSHA1中传入的签名的包体，自动将当前设备添加为测试设备，并且显示Ad Inspector。</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">init</span>(Activity activity, String rewardAdId, String fullAdId, String bannerAdId, String openAdId, <span style="color:#66d9ef">boolean</span> isDebug, String<span style="color:#f92672">[]</span> testSignatureSHA1)
+</span></span></code></pre></div><p>对于Unity，你可以使用如下方法进行调用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> InitAdSDK(<span style="color:#66d9ef">string</span> rewardedAdId, <span style="color:#66d9ef">string</span> fullAdId, <span style="color:#66d9ef">string</span> bannerAdId, <span style="color:#66d9ef">string</span> openAdId, <span style="color:#66d9ef">bool</span> isDebug, <span style="color:#66d9ef">string</span>[] testSignatureSHA1List)
+</span></span></code></pre></div><h4 id="返回值">
+  <strong>返回值</strong>
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值">
+  <strong>参数值</strong>
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>activity</td>
+          <td>Activity</td>
+      </tr>
+      <tr>
+          <td>rewardAdId</td>
+          <td>一个String值，表示激励广告Id。</td>
+      </tr>
+      <tr>
+          <td>fullAdId</td>
+          <td>一个String值，表示全屏广告Id。</td>
+      </tr>
+      <tr>
+          <td>bannerAdId</td>
+          <td>一个String值，表示横屏广告Id。</td>
+      </tr>
+      <tr>
+          <td>openAdId</td>
+          <td>一个String值，表示开屏广告Id。</td>
+      </tr>
+      <tr>
+          <td>isDebug</td>
+          <td>一个boolean值，表示是否开启Debug模式。</td>
+      </tr>
+      <tr>
+          <td>testSignatureSHA1</td>
+          <td>一个String数组，表示测试包的SHA1签名值。此参数仅在isDebug为false时生效。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="init-1">
+  init
+  
+  <a class="anchor" href="#init-1">#</a>
+  
+</h3>
+<blockquote class="book-hint default">
+  
+此方法适用于Admob Waterfall Ads，不适用于Admob Ads和Max Ads
+
+</blockquote>
+
+<p>初始化Ad SDK。推荐在Java的Activity类中的onCreate()方法中进行调用。</p>
+<p>Ad SDK目前使用如下逻辑进行debug控制：对于符合testSignatureSHA1中传入的签名的包体，自动将当前设备添加为测试设备，并且显示Ad Inspector。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">init</span>(Activity activity,
+</span></span><span style="display:flex;"><span>                        String rewardedAdGuaranteedIdHigh,
+</span></span><span style="display:flex;"><span>                        String rewardedAdGuaranteedIdLow,
+</span></span><span style="display:flex;"><span>                        String fullAdGuaranteedIdHigh,
+</span></span><span style="display:flex;"><span>                        String fullAdGuaranteedIdLow,
+</span></span><span style="display:flex;"><span>                        String bannerAdId,
+</span></span><span style="display:flex;"><span>                        String<span style="color:#f92672">[]</span> testSignatureSHA1)
+</span></span></code></pre></div><h4 id="返回值-1">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-1">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-1">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-1">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>activity</td>
+          <td>Activity</td>
+      </tr>
+      <tr>
+          <td>rewardedAdGuaranteedIdHigh</td>
+          <td>一个String值，表示激励广告的高位保底Id。</td>
+      </tr>
+      <tr>
+          <td>rewardedAdGuaranteedIdLow</td>
+          <td>一个String值，表示激励广告的低位保底Id。</td>
+      </tr>
+      <tr>
+          <td>fullAdGuaranteedIdHigh</td>
+          <td>一个String值，表示插屏广告的高位保底Id。</td>
+      </tr>
+      <tr>
+          <td>fullAdGuaranteedIdLow</td>
+          <td>一个String值，表示插屏广告的低位保底Id。</td>
+      </tr>
+      <tr>
+          <td>bannerAdId</td>
+          <td>一个String值，表示横屏广告的Id</td>
+      </tr>
+      <tr>
+          <td>testSignatureSHA1</td>
+          <td>一个String数组，表示测试包的SHA1签名值</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="公开方法">
+  公开方法
+  
+  <a class="anchor" href="#%e5%85%ac%e5%bc%80%e6%96%b9%e6%b3%95">#</a>
+  
+</h2>
+<table>
+  <thead>
+      <tr>
+          <th>方法类型</th>
+          <th>方法详情</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>void</td>
+          <td><p>initAds<br>完成广告的初始化。请在收到此方法的执行回调后再执行广告功能模块的其他方法。</p></td>
+      </tr>
+      <tr>
+          <td>void</td>
+          <td><p>setAmazonAdId<br>初始化Amazon Ad SDK。此方法仅在你使用Max聚合时生效。</p></td>
+      </tr>
+      <tr>
+          <td>boolean</td>
+          <td><p>hasInitedAds<br>判断广告初始化是否完成。</p></td>
+      </tr>
+      <tr>
+          <td>String</td>
+          <td><p>getSignatureSHA1<br>获取当前包的SHA1签名值。</p></td>
+      </tr>
+      <tr>
+          <td>void</td>
+          <td><p>setRemoveAdMode<br>设置移除广告的模式</p></td>
+      </tr>
+      <tr>
+          <td>bool</td>
+          <td><p>getRemoveAdMode<br>获取移除广告的模式</p></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="激励广告方法">
+  激励广告方法
+  
+  <a class="anchor" href="#%e6%bf%80%e5%8a%b1%e5%b9%bf%e5%91%8a%e6%96%b9%e6%b3%95">#</a>
+  
+</h3>
+<table>
+  <thead>
+      <tr>
+          <th>方法类型</th>
+          <th>方法详情</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>void</td>
+          <td><p>loadRewardAd<br>加载激励广告。此方法会执行对应的加载成功/加载失败回调。</p></td>
+      </tr>
+      <tr>
+          <td>boolean</td>
+          <td><p>isRewardAdLoaded<br>判断激励广告是否已经加载。</p></td>
+      </tr>
+      <tr>
+          <td>void</td>
+          <td><p>showRewardAd<br>展示激励广告。此方法会执行对应的展示成功/展示失败回调。</p></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="全屏广告方法">
+  全屏广告方法
+  
+  <a class="anchor" href="#%e5%85%a8%e5%b1%8f%e5%b9%bf%e5%91%8a%e6%96%b9%e6%b3%95">#</a>
+  
+</h3>
+<table>
+  <thead>
+      <tr>
+          <th>方法类型</th>
+          <th>方法详情</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>void</td>
+          <td><p>loadFullAd<br>加载全屏广告。此方法会执行对应的加载成功/加载失败回调。</p></td>
+      </tr>
+      <tr>
+          <td>bool</td>
+          <td><p>isFullAdLoaded<br>判断全屏广告是否已经加载</p></td>
+      </tr>
+      <tr>
+          <td>void</td>
+          <td><p>showFullAd<br>展示全屏广告。此方法会执行对应的展示成功/展示失败回调。</p></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="横屏广告方法">
+  横屏广告方法
+  
+  <a class="anchor" href="#%e6%a8%aa%e5%b1%8f%e5%b9%bf%e5%91%8a%e6%96%b9%e6%b3%95">#</a>
+  
+</h3>
+<table>
+  <thead>
+      <tr>
+          <th>方法类型</th>
+          <th>方法详情</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>void</td>
+          <td><p>loadBannerAd<br>加载横屏广告</p></td>
+      </tr>
+      <tr>
+          <td>bool</td>
+          <td><p>isBannerAdLoaded<br>判断横屏广告是否已经加载</p></td>
+      </tr>
+      <tr>
+          <td>void</td>
+          <td><p>showBannerAd<br>设置横屏广告的展示状态</p></td>
+      </tr>
+      <tr>
+          <td>bool</td>
+          <td><p>isBannerAdVisible<br>判断横屏广告是否为显示状态</p></td>
+      </tr>
+      <tr>
+          <td>float</td>
+          <td><p>getBannerAdHeight<br>获得横屏广告的高度</p></td>
+      </tr>
+      <tr>
+          <td>void</td>
+          <td><p>removeBannerAd<br>移除横屏广告</p></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="开屏广告方法">
+  开屏广告方法
+  
+  <a class="anchor" href="#%e5%bc%80%e5%b1%8f%e5%b9%bf%e5%91%8a%e6%96%b9%e6%b3%95">#</a>
+  
+</h3>
+<table>
+  <thead>
+      <tr>
+          <th>方法类型</th>
+          <th>方法详情</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>void</td>
+          <td><p>loadOpenAd<br>加载开屏广告。此方法会执行对应的加载成功/加载失败回调。对Admob Waterfall Ads 无效。</p></td>
+      </tr>
+      <tr>
+          <td>bool</td>
+          <td><p>isOpenAdLoaded<br>判断横屏广告是否已经加载</p></td>
+      </tr>
+      <tr>
+          <td>void</td>
+          <td><p>showOpenAd<br>展示全屏广告。此方法会执行对应的展示回调</p></td>
+      </tr>
+  </tbody>
+</table>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="SDK参考文档" />
+        <span>SDK参考文档</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="flex align-center book-icon">
+        <span>方法详情</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="方法详情" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#广告功能模块">广告功能模块</a>
+      <ul>
+        <li><a href="#初始化">初始化</a>
+          <ul>
+            <li><a href="#init">init</a></li>
+            <li><a href="#init-1">init</a></li>
+          </ul>
+        </li>
+        <li><a href="#公开方法">公开方法</a>
+          <ul>
+            <li><a href="#激励广告方法">激励广告方法</a></li>
+            <li><a href="#全屏广告方法">全屏广告方法</a></li>
+            <li><a href="#横屏广告方法">横屏广告方法</a></li>
+            <li><a href="#开屏广告方法">开屏广告方法</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

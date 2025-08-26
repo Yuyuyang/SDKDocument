@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  方法详情
+  
+  #
+  
+
+
+  checkChromeBook
+  
+  #
+  
+
+检查当前设备是否是Chromebook。
+Cocos2dx:
+bool checkChromeBook()
+Unity:
+public static bool CheckChromeBook()
+
+  返回值
+  
+  #
+  
+
+一个bool值，为true时表示当前设备为Chromebook；为false时表示当前设备不是Chromebook。
+
+  参数值
+  
+  #
+  
+
+无
+
+  doRate
+  
+  #
+  
+
+跳转到GooglePlay商店进行应用评分。
+Cocos2dx:
+void doRate()
+Unity:
+public static void DoRate()
+
+  返回值
+  
+  #
+  
+
+无
+
+  参数值
+  
+  #
+  
+
+无
+
+  doShareText
+  
+  #
+  
+
+通过系统的分享途径分享指定内容。
+Cocos2dx:
+void doShareText(const string&amp; textStr)
+Unity:
+public static void DoShareText(string shareText)
+
+  返回值
+  
+  #
+  
+
+无
+
+  参数值
+  
+  #
+  
+
+
+  
+      
+          参数名称
+          参数描述
+      
+  
+  
+      
+          textStr
+          一个string字符串，表示你要分享的文本内容
+      
+  
+
+
+  copyToClipboard
+  
+  #
+  
+
+复制指定内容到剪贴板。
+Cocos2dx:
+void copyToClipboard(const string&amp; content)
+Unity:
+public static void CopyToClipboard(string text)
+
+  返回值
+  
+  #
+  
+
+无">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="方法详情">
+  <meta property="og:description" content="方法详情#checkChromeBook#检查当前设备是否是Chromebook。
+Cocos2dx:
+bool checkChromeBook() Unity:
+public static bool CheckChromeBook() 返回值#一个bool值，为true时表示当前设备为Chromebook；为false时表示当前设备不是Chromebook。
+参数值#无
+doRate#跳转到GooglePlay商店进行应用评分。
+Cocos2dx:
+void doRate() Unity:
+public static void DoRate() 返回值#无
+参数值#无
+doShareText#通过系统的分享途径分享指定内容。
+Cocos2dx:
+void doShareText(const string&amp; textStr) Unity:
+public static void DoShareText(string shareText) 返回值#无
+参数值#参数名称 参数描述 textStr 一个string字符串，表示你要分享的文本内容 copyToClipboard#复制指定内容到剪贴板。
+Cocos2dx:
+void copyToClipboard(const string&amp; content) Unity:
+public static void CopyToClipboard(string text) 返回值#无">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>方法详情 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="active">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>方法详情</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#checkchromebook">checkChromeBook</a></li>
+            <li><a href="#dorate">doRate</a></li>
+            <li><a href="#dosharetext">doShareText</a></li>
+            <li><a href="#copytoclipboard">copyToClipboard</a></li>
+            <li><a href="#showtoast">showToast</a></li>
+            <li><a href="#gettotalmemory">getTotalMemory</a></li>
+            <li><a href="#getavailablememory">getAvailableMemory</a></li>
+            <li><a href="#generaterandomuuidstring">generateRandomUUIDString</a></li>
+            <li><a href="#openweburl">openWebUrl</a></li>
+            <li><a href="#sendemail">sendEmail</a></li>
+            <li><a href="#getandroiddensity">GetAndroidDensity</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="方法详情">
+  方法详情
+  
+  <a class="anchor" href="#%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h1>
+<h3 id="checkchromebook">
+  checkChromeBook
+  
+  <a class="anchor" href="#checkchromebook">#</a>
+  
+</h3>
+<p>检查当前设备是否是Chromebook。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> checkChromeBook()
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">bool</span> CheckChromeBook()
+</span></span></code></pre></div><h4 id="返回值">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc">#</a>
+  
+</h4>
+<p>一个bool值，为true时表示当前设备为Chromebook；为false时表示当前设备不是Chromebook。</p>
+<h4 id="参数值">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="dorate">
+  doRate
+  
+  <a class="anchor" href="#dorate">#</a>
+  
+</h3>
+<p>跳转到GooglePlay商店进行应用评分。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> doRate()
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> DoRate()
+</span></span></code></pre></div><h4 id="返回值-1">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-1">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-1">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-1">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="dosharetext">
+  doShareText
+  
+  <a class="anchor" href="#dosharetext">#</a>
+  
+</h3>
+<p>通过系统的分享途径分享指定内容。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> doShareText(<span style="color:#66d9ef">const</span> string<span style="color:#f92672">&amp;</span> textStr)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> DoShareText(<span style="color:#66d9ef">string</span> shareText)
+</span></span></code></pre></div><h4 id="返回值-2">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-2">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-2">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-2">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>textStr</td>
+          <td>一个string字符串，表示你要分享的文本内容</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="copytoclipboard">
+  copyToClipboard
+  
+  <a class="anchor" href="#copytoclipboard">#</a>
+  
+</h3>
+<p>复制指定内容到剪贴板。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> copyToClipboard(<span style="color:#66d9ef">const</span> string<span style="color:#f92672">&amp;</span> content)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> CopyToClipboard(<span style="color:#66d9ef">string</span> text)
+</span></span></code></pre></div><h4 id="返回值-3">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-3">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-3">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-3">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>content</td>
+          <td>一个string字符串，表示你要复制的文本内容</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="showtoast">
+  showToast
+  
+  <a class="anchor" href="#showtoast">#</a>
+  
+</h3>
+<p>展示系统Toast</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> showToast(<span style="color:#66d9ef">const</span> string<span style="color:#f92672">&amp;</span> message)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> ShowToast(<span style="color:#66d9ef">string</span> message)
+</span></span></code></pre></div><h4 id="返回值-4">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-4">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-4">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-4">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>message</td>
+          <td>一个string字符串，表示你要展示的toast内容</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="gettotalmemory">
+  getTotalMemory
+  
+  <a class="anchor" href="#gettotalmemory">#</a>
+  
+</h3>
+<p>获取设备总内存大小（MB）</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> getTotalMemory()
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">int</span> GetTotalMemory()
+</span></span></code></pre></div><h4 id="返回值-5">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-5">#</a>
+  
+</h4>
+<p>一个int值，表示设备的总内存大小（MB）</p>
+<h4 id="参数值-5">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-5">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="getavailablememory">
+  getAvailableMemory
+  
+  <a class="anchor" href="#getavailablememory">#</a>
+  
+</h3>
+<p>获取设备当前可用内存大小（MB）</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> getAvailableMemory()
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">int</span> GetAvailableMemory()
+</span></span></code></pre></div><h4 id="返回值-6">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-6">#</a>
+  
+</h4>
+<p>一个int值，表示设备的当前可用内存大小（MB）</p>
+<h4 id="参数值-6">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-6">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="generaterandomuuidstring">
+  generateRandomUUIDString
+  
+  <a class="anchor" href="#generaterandomuuidstring">#</a>
+  
+</h3>
+<p>生成一个指定长度的UUID字符串</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>string generateRandomUUIDString(<span style="color:#66d9ef">int</span> length)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GenerateRandomUUIDString(<span style="color:#66d9ef">int</span> length)
+</span></span></code></pre></div><h4 id="返回值-7">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-7">#</a>
+  
+</h4>
+<p>一个string字符串，表示要生成的UUID字符串</p>
+<h4 id="参数值-7">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-7">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>length</td>
+          <td>一个int值，表示要生成的字符串长度</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="openweburl">
+  openWebUrl
+  
+  <a class="anchor" href="#openweburl">#</a>
+  
+</h3>
+<p>打开一个url</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> openWebUrl(<span style="color:#66d9ef">const</span> string<span style="color:#f92672">&amp;</span> url)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> OpenWebURL(<span style="color:#66d9ef">string</span> url)
+</span></span></code></pre></div><h4 id="返回值-8">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-8">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-8">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-8">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>url</td>
+          <td>一个string字符串，表示要打开的url地址</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="sendemail">
+  sendEmail
+  
+  <a class="anchor" href="#sendemail">#</a>
+  
+</h3>
+<p>发送使用指定主题和正文内容发送电子邮件到指定邮箱</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> sendEmail(<span style="color:#66d9ef">const</span> string<span style="color:#f92672">&amp;</span> recipient, <span style="color:#66d9ef">const</span> string<span style="color:#f92672">&amp;</span> subject, <span style="color:#66d9ef">const</span> string<span style="color:#f92672">&amp;</span> message)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> SendEmail(<span style="color:#66d9ef">string</span> recipient, <span style="color:#66d9ef">string</span> subject, <span style="color:#66d9ef">string</span> message)
+</span></span></code></pre></div><h4 id="返回值-9">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-9">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-9">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-9">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名称</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>recipient</td>
+          <td>一个string字符串，表示电子邮件收件地址</td>
+      </tr>
+      <tr>
+          <td>subject</td>
+          <td>一个string字符串，表示电子邮件主题</td>
+      </tr>
+      <tr>
+          <td>message</td>
+          <td>一个string字符串，表示电子邮件正文</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getandroiddensity">
+  GetAndroidDensity
+  
+  <a class="anchor" href="#getandroiddensity">#</a>
+  
+</h3>
+<p>获取安卓层面的Density值，此方法只对Unity生效。</p>
+<p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">float</span> GetAndroidDensity()
+</span></span></code></pre></div><p>返回值</p>
+<p>一个float值，表示当前安卓设备的Density值</p>
+<p>参数值</p>
+<p>无</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="工具类模块" />
+        <span>工具类模块</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="flex align-center book-icon">
+        <span>三方登录模块</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="三方登录模块" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#checkchromebook">checkChromeBook</a></li>
+            <li><a href="#dorate">doRate</a></li>
+            <li><a href="#dosharetext">doShareText</a></li>
+            <li><a href="#copytoclipboard">copyToClipboard</a></li>
+            <li><a href="#showtoast">showToast</a></li>
+            <li><a href="#gettotalmemory">getTotalMemory</a></li>
+            <li><a href="#getavailablememory">getAvailableMemory</a></li>
+            <li><a href="#generaterandomuuidstring">generateRandomUUIDString</a></li>
+            <li><a href="#openweburl">openWebUrl</a></li>
+            <li><a href="#sendemail">sendEmail</a></li>
+            <li><a href="#getandroiddensity">GetAndroidDensity</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

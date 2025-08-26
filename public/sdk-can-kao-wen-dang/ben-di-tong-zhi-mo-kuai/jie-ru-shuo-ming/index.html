@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  接入说明
+  
+  #
+  
+
+
+  通知样式
+  
+  #
+  
+
+本SDK提供三种SDK样式选择。
+
+  样式一：默认样式
+  
+  #
+  
+
+ 这是最简单的样式，可以提供最基本的通知功能。
+折叠样式
+展开样式
+如上图所示，默认样式包含背景图和通知文本。接下来详细说明你应该如何设置这些元素：
+
+小图标：此图标大小为40*40，要求为背景透明，主体为一个不透明的图像，避免使用细节过多或复杂的图像。将此图标命名为 notify_small_icon.png，放置在你的游戏项目的res/drawable目录下。
+大图标：此图标大小为58*58，可以是你的应用图标。将此图标命名为 notify_big_icon.png，放置在你的游戏项目的res/drawable目录下。
+自定义背景：大小为360*64的自定义图片，请注意在不同设备上，此图片可能会被放置在不同颜色的背景上。将此背景图片命名为 notify_bg.png，放置在你的游戏项目的res/drawable目录下。
+自定义通知文本：命名为 notify_desc_1 和 notify_desc_2，支持多语言适配。请注意文本不要太长以避免被截断。将自定义通知文本配置在你的strings.xml中。
+
+在你的strings.xml应该配置如下部分来使用通知，请注意使用项目的真实配置：
+&lt;string name=&#34;notify_desc_1&#34;&gt;Test Text. This is notify_desc_1!☕&lt;/string&gt;
+&lt;string name=&#34;notify_desc_2&#34;&gt;Test Text, This is notify_desc_2!☕&lt;/string&gt;
+&lt;string name=&#34;notify_channel_id&#34; translatable=&#34;false&#34;&gt;test notify id&lt;/string&gt;
+&lt;string name=&#34;notify_channel_name&#34; translatable=&#34;false&#34;&gt;test notify name&lt;/string&gt;
+
+  
+&#x20;务必为你的游戏设置独特的 notify\_channel\_id 和 notify\_channel\_name，不要使用默认值！
+
+
+
+
+  样式二：大图样式
+  
+  #
+  
+
+这种样式是Android提供的默认样式之一，其展开通知包含一张大图片。
+折叠样式
+展开样式
+如上图所示，和默认通知相比，大图通知包含了一张通知大图。具体说明大图通知的设置细节如下：
+
+小图标：要求和自定义通知一致。
+大图标：要求和自定义通知一致。
+通知大图：一张宽高比为2：1的图片，推荐分辨率为512*256或1024*512。将此图片命名为 notify_big_pic.jpg，放置在你的游戏项目的res/drawable目录下。
+通知标题：命名为 notify_title，作为展开后的通知标题。将通知标题配置在你的strings.xml中。
+自定义通知文本：命名为 notify_desc_1 和 notify_desc_2，支持多语言适配。请注意文本不要太长以避免被截断。将自定义通知文本配置在你的strings.xml中。
+
+在strings.xml中，你需要额外配置 notify_title，其余配置和自定义通知中保持一致。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="接入说明">
+  <meta property="og:description" content="接入说明#通知样式#本SDK提供三种SDK样式选择。
+样式一：默认样式#这是最简单的样式，可以提供最基本的通知功能。
+折叠样式
+展开样式
+如上图所示，默认样式包含背景图和通知文本。接下来详细说明你应该如何设置这些元素：
+小图标：此图标大小为40*40，要求为背景透明，主体为一个不透明的图像，避免使用细节过多或复杂的图像。将此图标命名为 notify_small_icon.png，放置在你的游戏项目的res/drawable目录下。 大图标：此图标大小为58*58，可以是你的应用图标。将此图标命名为 notify_big_icon.png，放置在你的游戏项目的res/drawable目录下。 自定义背景：大小为360*64的自定义图片，请注意在不同设备上，此图片可能会被放置在不同颜色的背景上。将此背景图片命名为 notify_bg.png，放置在你的游戏项目的res/drawable目录下。 自定义通知文本：命名为 notify_desc_1 和 notify_desc_2，支持多语言适配。请注意文本不要太长以避免被截断。将自定义通知文本配置在你的strings.xml中。 在你的strings.xml应该配置如下部分来使用通知，请注意使用项目的真实配置：
+&lt;string name=&#34;notify_desc_1&#34;&gt;Test Text. This is notify_desc_1!☕&lt;/string&gt; &lt;string name=&#34;notify_desc_2&#34;&gt;Test Text, This is notify_desc_2!☕&lt;/string&gt; &lt;string name=&#34;notify_channel_id&#34; translatable=&#34;false&#34;&gt;test notify id&lt;/string&gt; &lt;string name=&#34;notify_channel_name&#34; translatable=&#34;false&#34;&gt;test notify name&lt;/string&gt;  务必为你的游戏设置独特的 notify\_channel\_id 和 notify\_channel\_name，不要使用默认值！样式二：大图样式#这种样式是Android提供的默认样式之一，其展开通知包含一张大图片。
+折叠样式
+展开样式
+如上图所示，和默认通知相比，大图通知包含了一张通知大图。具体说明大图通知的设置细节如下：
+小图标：要求和自定义通知一致。 大图标：要求和自定义通知一致。 通知大图：一张宽高比为2：1的图片，推荐分辨率为512*256或1024*512。将此图片命名为 notify_big_pic.jpg，放置在你的游戏项目的res/drawable目录下。 通知标题：命名为 notify_title，作为展开后的通知标题。将通知标题配置在你的strings.xml中。 自定义通知文本：命名为 notify_desc_1 和 notify_desc_2，支持多语言适配。请注意文本不要太长以避免被截断。将自定义通知文本配置在你的strings.xml中。 在strings.xml中，你需要额外配置 notify_title，其余配置和自定义通知中保持一致。">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>接入说明 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="active">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>接入说明</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#通知样式">通知样式</a>
+          <ul>
+            <li><a href="#样式一默认样式">样式一：默认样式</a></li>
+            <li><a href="#样式二大图样式">样式二：大图样式</a></li>
+            <li><a href="#样式三自定义样式">样式三：自定义样式</a></li>
+          </ul>
+        </li>
+        <li><a href="#应用配置">应用配置</a></li>
+        <li><a href="#从游戏侧获取通知信息">从游戏侧获取通知信息</a></li>
+        <li><a href="#最佳实践">最佳实践</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="接入说明">
+  接入说明
+  
+  <a class="anchor" href="#%e6%8e%a5%e5%85%a5%e8%af%b4%e6%98%8e">#</a>
+  
+</h1>
+<h2 id="通知样式">
+  通知样式
+  
+  <a class="anchor" href="#%e9%80%9a%e7%9f%a5%e6%a0%b7%e5%bc%8f">#</a>
+  
+</h2>
+<p>本SDK提供三种SDK样式选择。</p>
+<h3 id="样式一默认样式">
+  样式一：默认样式
+  
+  <a class="anchor" href="#%e6%a0%b7%e5%bc%8f%e4%b8%80%e9%bb%98%e8%ae%a4%e6%a0%b7%e5%bc%8f">#</a>
+  
+</h3>
+<p> 这是最简单的样式，可以提供最基本的通知功能。</p>
+<figure><img src="../../.gitbook/assets/image (3).png" alt=""><figcaption><p>折叠样式</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (4).png" alt=""><figcaption><p>展开样式</p></figcaption></figure>
+<p>如上图所示，默认样式包含背景图和通知文本。接下来详细说明你应该如何设置这些元素：</p>
+<ol>
+<li>小图标：此图标大小为40*40，要求为背景透明，主体为一个不透明的图像，避免使用细节过多或复杂的图像。将此图标命名为 notify_small_icon.png，放置在你的游戏项目的res/drawable目录下。</li>
+<li>大图标：此图标大小为58*58，可以是你的应用图标。将此图标命名为 notify_big_icon.png，放置在你的游戏项目的res/drawable目录下。</li>
+<li>自定义背景：大小为360*64的自定义图片，请注意在不同设备上，此图片可能会被放置在不同颜色的背景上。将此背景图片命名为 notify_bg.png，放置在你的游戏项目的res/drawable目录下。</li>
+<li>自定义通知文本：命名为 notify_desc_1 和 notify_desc_2，支持多语言适配。请注意文本不要太长以避免被截断。将自定义通知文本配置在你的strings.xml中。</li>
+</ol>
+<p>在你的strings.xml应该配置如下部分来使用通知，请注意使用项目的真实配置：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;string</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;notify_desc_1&#34;</span><span style="color:#f92672">&gt;</span>Test Text. This is notify_desc_1!☕<span style="color:#f92672">&lt;/string&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;string</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;notify_desc_2&#34;</span><span style="color:#f92672">&gt;</span>Test Text, This is notify_desc_2!☕<span style="color:#f92672">&lt;/string&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;string</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;notify_channel_id&#34;</span> <span style="color:#a6e22e">translatable=</span><span style="color:#e6db74">&#34;false&#34;</span><span style="color:#f92672">&gt;</span>test notify id<span style="color:#f92672">&lt;/string&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;string</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;notify_channel_name&#34;</span> <span style="color:#a6e22e">translatable=</span><span style="color:#e6db74">&#34;false&#34;</span><span style="color:#f92672">&gt;</span>test notify name<span style="color:#f92672">&lt;/string&gt;</span>
+</span></span></code></pre></div><blockquote class="book-hint default">
+  
+&#x20;务必为你的游戏设置独特的 notify\_channel\_id 和 notify\_channel\_name，不要使用默认值！
+
+</blockquote>
+
+<h3 id="样式二大图样式">
+  样式二：大图样式
+  
+  <a class="anchor" href="#%e6%a0%b7%e5%bc%8f%e4%ba%8c%e5%a4%a7%e5%9b%be%e6%a0%b7%e5%bc%8f">#</a>
+  
+</h3>
+<p>这种样式是Android提供的默认样式之一，其展开通知包含一张大图片。</p>
+<figure><img src="../../.gitbook/assets/image (5).png" alt=""><figcaption><p>折叠样式</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (6).png" alt=""><figcaption><p>展开样式</p></figcaption></figure>
+<p>如上图所示，和默认通知相比，大图通知包含了一张通知大图。具体说明大图通知的设置细节如下：</p>
+<ol>
+<li>小图标：要求和自定义通知一致。</li>
+<li>大图标：要求和自定义通知一致。</li>
+<li>通知大图：一张宽高比为2：1的图片，推荐分辨率为512*<em>256或1024*</em>512。将此图片命名为 notify_big_pic.jpg，放置在你的游戏项目的res/drawable目录下。</li>
+<li>通知标题：命名为 notify_title，作为展开后的通知标题。将通知标题配置在你的strings.xml中。</li>
+<li>自定义通知文本：命名为 notify_desc_1 和 notify_desc_2，支持多语言适配。请注意文本不要太长以避免被截断。将自定义通知文本配置在你的strings.xml中。</li>
+</ol>
+<p>在strings.xml中，你需要额外配置 notify_title，其余配置和自定义通知中保持一致。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;string</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;notify_title&#34;</span> <span style="color:#a6e22e">translatable=</span><span style="color:#e6db74">&#34;false&#34;</span><span style="color:#f92672">&gt;</span>Test Title☕<span style="color:#f92672">&lt;/string&gt;</span>
+</span></span></code></pre></div><blockquote class="book-hint default">
+  
+务必为你的游戏设置独特的 notify\_channel\_id 和 notify\_channel\_name，不要使用默认值！
+
+</blockquote>
+
+<h3 id="样式三自定义样式">
+  样式三：自定义样式
+  
+  <a class="anchor" href="#%e6%a0%b7%e5%bc%8f%e4%b8%89%e8%87%aa%e5%ae%9a%e4%b9%89%e6%a0%b7%e5%bc%8f">#</a>
+  
+</h3>
+<p>这种样式类似于默认样式，但是提供了更丰富的通知样式配置项。</p>
+<figure><img src="../../.gitbook/assets/image (7).png" alt=""><figcaption></figcaption></figure>
+<p>如上图所示，自定义样式与默认样式类似，包含背景图和通知文本。不同的点在于这个layout样式由你自行提供，此layout的基本代码如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#75715e">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34;?&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;RelativeLayout</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">xmlns:android=</span><span style="color:#e6db74">&#34;http://schemas.android.com/apk/res/android&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">android:layout_width=</span><span style="color:#e6db74">&#34;fill_parent&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">android:layout_height=</span><span style="color:#e6db74">&#34;64dp&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;ImageView</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:id=</span><span style="color:#e6db74">&#34;@+id/notification_bg&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_width=</span><span style="color:#e6db74">&#34;match_parent&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_height=</span><span style="color:#e6db74">&#34;match_parent&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:scaleType=</span><span style="color:#e6db74">&#34;fitXY&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:src=</span><span style="color:#e6db74">&#34;@drawable/notify_bg&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;ImageView</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:id=</span><span style="color:#e6db74">&#34;@+id/icon&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_width=</span><span style="color:#e6db74">&#34;50dp&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_height=</span><span style="color:#e6db74">&#34;50dp&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_centerVertical=</span><span style="color:#e6db74">&#34;true&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_marginLeft=</span><span style="color:#e6db74">&#34;10dp&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:scaleType=</span><span style="color:#e6db74">&#34;fitXY&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:src=</span><span style="color:#e6db74">&#34;@drawable/notify_big_icon&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;TextView</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:id=</span><span style="color:#e6db74">&#34;@+id/notification_title&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;@style/TextAppearance.Compat.Notification.Title&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_width=</span><span style="color:#e6db74">&#34;match_parent&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_height=</span><span style="color:#e6db74">&#34;wrap_content&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_alignParentTop=</span><span style="color:#e6db74">&#34;true&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_marginTop=</span><span style="color:#e6db74">&#34;10dp&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_marginLeft=</span><span style="color:#e6db74">&#34;10dp&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_toEndOf=</span><span style="color:#e6db74">&#34;@+id/icon&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_toRightOf=</span><span style="color:#e6db74">&#34;@+id/icon&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:text=</span><span style="color:#e6db74">&#34;@string/notify_title&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:textSize=</span><span style="color:#e6db74">&#34;16sp&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;TextView</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:id=</span><span style="color:#e6db74">&#34;@+id/notification_desc&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">style=</span><span style="color:#e6db74">&#34;@style/TextAppearance.Compat.Notification.Info&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_width=</span><span style="color:#e6db74">&#34;match_parent&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_height=</span><span style="color:#e6db74">&#34;wrap_content&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_below=</span><span style="color:#e6db74">&#34;@id/notification_title&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_marginTop=</span><span style="color:#e6db74">&#34;2dp&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_marginLeft=</span><span style="color:#e6db74">&#34;10dp&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_toEndOf=</span><span style="color:#e6db74">&#34;@+id/icon&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:layout_toRightOf=</span><span style="color:#e6db74">&#34;@+id/icon&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:text=</span><span style="color:#e6db74">&#34;@string/notify_desc_1&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">android:textSize=</span><span style="color:#e6db74">&#34;14sp&#34;</span><span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/RelativeLayout&gt;</span>
+</span></span></code></pre></div><blockquote class="book-hint default">
+  
+你可以自行修改这个layout中的各项元素的样式，但所有元素的id值不应发生变化！
+
+</blockquote>
+
+<p>对于背景、标题和文本，本地通知模块会尝试使用id值找到此layout中的对应元素并进行设置。对于此layout中的其他值，你可以进行如下设置：</p>
+<ol>
+<li>小图标：此图标大小为40*40，要求为背景透明，主体为一个不透明的图像，避免使用细节过多或复杂的图像。将此图标命名为 notify_small_icon.png，放置在你的游戏项目的res/drawable目录下。</li>
+<li>大图标：此图标大小为58*58，可以是你的应用图标。将此图标命名为 notify_big_icon.png，放置在你的游戏项目的res/drawable目录下。</li>
+</ol>
+<p>在你的strings.xml应该配置如下部分来使用通知，请注意使用项目的真实配置：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;string</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;notify_channel_id&#34;</span> <span style="color:#a6e22e">translatable=</span><span style="color:#e6db74">&#34;false&#34;</span><span style="color:#f92672">&gt;</span>test notify id<span style="color:#f92672">&lt;/string&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;string</span> <span style="color:#a6e22e">name=</span><span style="color:#e6db74">&#34;notify_channel_name&#34;</span> <span style="color:#a6e22e">translatable=</span><span style="color:#e6db74">&#34;false&#34;</span><span style="color:#f92672">&gt;</span>test notify name<span style="color:#f92672">&lt;/string&gt;</span>
+</span></span></code></pre></div><blockquote class="book-hint default">
+  
+为你的游戏设置独特的 notify\_channel\_id 和 notify\_channel\_name，不要使用默认值！
+
+</blockquote>
+
+<h2 id="应用配置">
+  应用配置
+  
+  <a class="anchor" href="#%e5%ba%94%e7%94%a8%e9%85%8d%e7%bd%ae">#</a>
+  
+</h2>
+<p>配置你的应用的AndroidManifest.xml以使用通知功能：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#75715e">&lt;!-- Notification permissions --&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;uses-permission</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;android.permission.POST_NOTIFICATIONS&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;application</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#960050;background-color:#1e0010">&lt;!--</span> <span style="color:#960050;background-color:#1e0010">其他配置</span> <span style="color:#960050;background-color:#1e0010">--</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>  .....
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">&lt;!-- Alarm Receiver &amp; Cancel Receiver --&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;receiver</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;com.shxysoft.gamesdk.core.notification.local.AlarmReceiver&#34;</span> <span style="color:#a6e22e">android:exported=</span><span style="color:#e6db74">&#34;false&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;receiver</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;com.shxysoft.gamesdk.core.notification.local.CancelAlarmReceiver&#34;</span> <span style="color:#a6e22e">android:process=</span><span style="color:#e6db74">&#34;:remote&#34;</span> <span style="color:#a6e22e">android:enabled=</span><span style="color:#e6db74">&#34;true&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">&lt;!-- 点击通知后要跳转的activit --&gt;</span>
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">&lt;activity</span>
+</span></span><span style="display:flex;"><span>   <span style="color:#960050;background-color:#1e0010">&lt;!--</span> <span style="color:#960050;background-color:#1e0010">其他配置</span> <span style="color:#960050;background-color:#1e0010">--</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>   ......
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;intent-filter&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;category</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;android.intent.category.LAUNCHER&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;action</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;android.intent.action.MAIN&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;/intent-filter&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;intent-filter&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;action</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;Activity.ENTER&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;category</span> <span style="color:#a6e22e">android:name=</span><span style="color:#e6db74">&#34;android.intent.category.DEFAULT&#34;</span> <span style="color:#f92672">/&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;/intent-filter&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/activity&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/application&gt;</span>
+</span></span></code></pre></div><blockquote class="book-hint default">
+  
+保持AlarmReceiver和CancelAlarmReceiver与你使用的包名一致！
+
+</blockquote>
+
+<h2 id="从游戏侧获取通知信息">
+  从游戏侧获取通知信息
+  
+  <a class="anchor" href="#%e4%bb%8e%e6%b8%b8%e6%88%8f%e4%be%a7%e8%8e%b7%e5%8f%96%e9%80%9a%e7%9f%a5%e4%bf%a1%e6%81%af">#</a>
+  
+</h2>
+<p>你可以使用如下方法，在游戏启动时判断用户是否来自点击通知唤起：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">private</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">handleIntent</span>(Intent intent) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (intent <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span> <span style="color:#f92672">&amp;&amp;</span> intent.<span style="color:#a6e22e">getBooleanExtra</span>(<span style="color:#e6db74">&#34;isFromNotification&#34;</span>, <span style="color:#66d9ef">false</span>)) {
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e">//从通知启动，进行打点记录等操作</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e">//获取通知描述的index</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">int</span> descIndex <span style="color:#f92672">=</span> intent.<span style="color:#a6e22e">getIntExtra</span>(<span style="color:#e6db74">&#34;notifyDescIndex&#34;</span>,<span style="color:#f92672">-</span>1);
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e">//获取通知背景的index，仅对自定义样式通知有效</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">int</span> bgIndex <span style="color:#f92672">=</span> intent.<span style="color:#a6e22e">getIntExtra</span>(<span style="color:#e6db74">&#34;notifyBgIndex&#34;</span>,<span style="color:#f92672">-</span>1);
+</span></span><span style="display:flex;"><span>        }<span style="color:#66d9ef">else</span>{
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e">//不是从通知启动</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>    }
+</span></span></code></pre></div><h2 id="最佳实践">
+  最佳实践
+  
+  <a class="anchor" href="#%e6%9c%80%e4%bd%b3%e5%ae%9e%e8%b7%b5">#</a>
+  
+</h2>
+<p>初始化本地通知模块后，不要立即发送通知。由于权限请求是异步的，请务必在获得用户授权（或拒绝）结果后再发送通知。</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="方法详情" />
+        <span>方法详情</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="flex align-center book-icon">
+        <span>PAD模块</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="PAD模块" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#通知样式">通知样式</a>
+          <ul>
+            <li><a href="#样式一默认样式">样式一：默认样式</a></li>
+            <li><a href="#样式二大图样式">样式二：大图样式</a></li>
+            <li><a href="#样式三自定义样式">样式三：自定义样式</a></li>
+          </ul>
+        </li>
+        <li><a href="#应用配置">应用配置</a></li>
+        <li><a href="#从游戏侧获取通知信息">从游戏侧获取通知信息</a></li>
+        <li><a href="#最佳实践">最佳实践</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

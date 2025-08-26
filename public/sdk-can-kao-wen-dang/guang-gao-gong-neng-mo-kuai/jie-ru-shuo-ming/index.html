@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  接入说明
+  
+  #
+  
+
+当你使用此功能模块时，请根据需要在你的游戏的build.gradle文件中，引入对应的广告依赖。
+
+  Admob Ads使用的广告依赖
+  
+  #
+  
+
+如果你使用Admob Ads功能库，请你根据需要选择如下的广告依赖（适配admob 24.4.0）：
+
+  
+Admob Waterfall Ads 4.0使用同样的依赖库
+
+
+
+implementation &#39;com.google.ads.mediation:facebook:6.20.0.0&#39; // Facebook
+implementation &#39;com.unity3d.ads:unity-ads:4.15.1&#39; // Unity
+implementation &#39;com.google.ads.mediation:unity:4.15.1.0&#39; // Unity
+implementation &#39;com.google.ads.mediation:chartboost:9.8.3.1&#39; // ChartBoost
+implementation &#39;com.google.ads.mediation:applovin:13.3.1.1&#39; // AppLovin
+implementation &#39;com.google.ads.mediation:ironsource:8.10.0.0&#39; // IronSource
+implementation &#39;com.google.ads.mediation:vungle:7.5.0.1&#39; // Vungle (Liftoff)
+implementation &#39;com.google.ads.mediation:mintegral:16.9.71.0&#39; // Mintegral
+implementation &#39;com.google.ads.mediation:pangle:7.3.0.3.0&#39; // Pangle
+implementation &#39;com.google.ads.mediation:inmobi:10.8.3.1&#39;//InMobi
+implementation &#39;com.google.ads.mediation:fyber:8.3.7.0&#39;//DT Exchange
+如果你使用了Pangle、Mintegral、Chatboost、IronSource广告源，请在项目的settings.gradle中加入如下仓库：
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url &#39;https://artifact.bytedance.com/repository/pangle/&#39; }//Pangle
+        maven { url &#34;https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea&#34; }//Mintegral
+        maven { url &#34;https://cboost.jfrog.io/artifactory/chartboost-ads/&#34; }//chartboost
+        maven { url &#34;https://android-sdk.is.com&#34; }//ironsource
+    }
+}
+
+  Max Ads使用的广告依赖
+  
+  #
+  
+
+如果你使用Max Ads功能库，请你根据需要选择如下的广告依赖：
+implementation &#39;com.applovin.mediation:bytedance-adapter:6.2.0.5.1&#39; //Pangle
+implementation &#39;com.applovin.mediation:facebook-adapter:6.16.0.2&#39; //Meta(Facebook)
+implementation &#39;com.applovin.mediation:google-adapter:22.6.0.1&#39; //Admob
+implementation &#39;com.applovin.mediation:google-ad-manager-adapter:22.6.0.1&#39; //Google Ad Manager
+implementation &#39;com.applovin.mediation:ironsource-adapter:8.3.0.0.1&#39; //IronSource
+implementation &#39;com.applovin.mediation:mytarget-adapter:5.22.1.0&#39;//MyTarget
+implementation &#39;com.applovin.mediation:mintegral-adapter:16.8.51.0&#39; //Mintegral
+implementation &#39;com.applovin.mediation:smaato-adapter:22.6.2.0&#39; //Smaato
+implementation &#39;com.applovin.mediation:unityads-adapter:4.12.2.0&#39;//Unity
+implementation &#39;com.applovin.mediation:yandex-adapter:7.4.0.0&#39;//Yandex
+implementation &#39;com.applovin.mediation:bigoads-adapter:4.7.0.0&#39;//BIGO
+implementation &#39;com.applovin.mediation:chartboost-adapter:9.7.0.2&#39;//Chartboost
+implementation &#39;com.google.android.gms:play-services-base:16.1.0&#39;
+implementation &#39;com.applovin.mediation:fyber-adapter:8.3.1.0&#39;//DT Exchange
+implementation &#39;com.applovin.mediation:vungle-adapter:7.4.1.0&#39;//Liftoff
+//以下为inmobi使用
+implementation &#39;com.applovin.mediation:inmobi-adapter:10.7.7.0&#39;
+implementation &#39;com.squareup.picasso:picasso:2.71828&#39;
+implementation &#39;androidx.recyclerview:recyclerview:1.1.0&#39;
+如果你使用了Pangle、Mintegral、Chatboost、Smaato、IronSource广告源，请在项目的settings.gradle中加入如下仓库：">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="接入说明">
+  <meta property="og:description" content="接入说明#当你使用此功能模块时，请根据需要在你的游戏的build.gradle文件中，引入对应的广告依赖。
+Admob Ads使用的广告依赖#如果你使用Admob Ads功能库，请你根据需要选择如下的广告依赖（适配admob 24.4.0）：
+Admob Waterfall Ads 4.0使用同样的依赖库implementation &#39;com.google.ads.mediation:facebook:6.20.0.0&#39; // Facebook implementation &#39;com.unity3d.ads:unity-ads:4.15.1&#39; // Unity implementation &#39;com.google.ads.mediation:unity:4.15.1.0&#39; // Unity implementation &#39;com.google.ads.mediation:chartboost:9.8.3.1&#39; // ChartBoost implementation &#39;com.google.ads.mediation:applovin:13.3.1.1&#39; // AppLovin implementation &#39;com.google.ads.mediation:ironsource:8.10.0.0&#39; // IronSource implementation &#39;com.google.ads.mediation:vungle:7.5.0.1&#39; // Vungle (Liftoff) implementation &#39;com.google.ads.mediation:mintegral:16.9.71.0&#39; // Mintegral implementation &#39;com.google.ads.mediation:pangle:7.3.0.3.0&#39; // Pangle implementation &#39;com.google.ads.mediation:inmobi:10.8.3.1&#39;//InMobi implementation &#39;com.google.ads.mediation:fyber:8.3.7.0&#39;//DT Exchange 如果你使用了Pangle、Mintegral、Chatboost、IronSource广告源，请在项目的settings.gradle中加入如下仓库：
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS) repositories { google() mavenCentral() maven { url &#39;https://artifact.bytedance.com/repository/pangle/&#39; }//Pangle maven { url &#34;https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea&#34; }//Mintegral maven { url &#34;https://cboost.jfrog.io/artifactory/chartboost-ads/&#34; }//chartboost maven { url &#34;https://android-sdk.is.com&#34; }//ironsource } } Max Ads使用的广告依赖#如果你使用Max Ads功能库，请你根据需要选择如下的广告依赖：
+implementation &#39;com.applovin.mediation:bytedance-adapter:6.2.0.5.1&#39; //Pangle implementation &#39;com.applovin.mediation:facebook-adapter:6.16.0.2&#39; //Meta(Facebook) implementation &#39;com.applovin.mediation:google-adapter:22.6.0.1&#39; //Admob implementation &#39;com.applovin.mediation:google-ad-manager-adapter:22.6.0.1&#39; //Google Ad Manager implementation &#39;com.applovin.mediation:ironsource-adapter:8.3.0.0.1&#39; //IronSource implementation &#39;com.applovin.mediation:mytarget-adapter:5.22.1.0&#39;//MyTarget implementation &#39;com.applovin.mediation:mintegral-adapter:16.8.51.0&#39; //Mintegral implementation &#39;com.applovin.mediation:smaato-adapter:22.6.2.0&#39; //Smaato implementation &#39;com.applovin.mediation:unityads-adapter:4.12.2.0&#39;//Unity implementation &#39;com.applovin.mediation:yandex-adapter:7.4.0.0&#39;//Yandex implementation &#39;com.applovin.mediation:bigoads-adapter:4.7.0.0&#39;//BIGO implementation &#39;com.applovin.mediation:chartboost-adapter:9.7.0.2&#39;//Chartboost implementation &#39;com.google.android.gms:play-services-base:16.1.0&#39; implementation &#39;com.applovin.mediation:fyber-adapter:8.3.1.0&#39;//DT Exchange implementation &#39;com.applovin.mediation:vungle-adapter:7.4.1.0&#39;//Liftoff //以下为inmobi使用 implementation &#39;com.applovin.mediation:inmobi-adapter:10.7.7.0&#39; implementation &#39;com.squareup.picasso:picasso:2.71828&#39; implementation &#39;androidx.recyclerview:recyclerview:1.1.0&#39; 如果你使用了Pangle、Mintegral、Chatboost、Smaato、IronSource广告源，请在项目的settings.gradle中加入如下仓库：">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>接入说明 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="active">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>接入说明</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#admob-ads使用的广告依赖">Admob Ads使用的广告依赖</a></li>
+        <li><a href="#max-ads使用的广告依赖">Max Ads使用的广告依赖</a></li>
+        <li><a href="#接入测试">接入测试</a>
+          <ul>
+            <li><a href="#admob">Admob</a></li>
+            <li><a href="#applovin-max">AppLovin Max</a></li>
+            <li><a href="#admob-waterfall-40">Admob Waterfall 4.0</a></li>
+          </ul>
+        </li>
+        <li><a href="#admob-waterfall-40-接入说明">Admob Waterfall 4.0 接入说明</a></li>
+        <li><a href="#最佳实践">最佳实践</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="接入说明">
+  接入说明
+  
+  <a class="anchor" href="#%e6%8e%a5%e5%85%a5%e8%af%b4%e6%98%8e">#</a>
+  
+</h1>
+<p>当你使用此功能模块时，请根据需要在你的游戏的build.gradle文件中，引入对应的广告依赖。</p>
+<h2 id="admob-ads使用的广告依赖">
+  Admob Ads使用的广告依赖
+  
+  <a class="anchor" href="#admob-ads%e4%bd%bf%e7%94%a8%e7%9a%84%e5%b9%bf%e5%91%8a%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>如果你使用Admob Ads功能库，请你根据需要选择如下的广告依赖（适配admob 24.4.0）：</p>
+<blockquote class="book-hint default">
+  
+Admob Waterfall Ads 4.0使用同样的依赖库
+
+</blockquote>
+
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:facebook:6.20.0.0&#39;</span> <span style="color:#75715e">// Facebook
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.unity3d.ads:unity-ads:4.15.1&#39;</span> <span style="color:#75715e">// Unity
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:unity:4.15.1.0&#39;</span> <span style="color:#75715e">// Unity
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:chartboost:9.8.3.1&#39;</span> <span style="color:#75715e">// ChartBoost
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:applovin:13.3.1.1&#39;</span> <span style="color:#75715e">// AppLovin
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:ironsource:8.10.0.0&#39;</span> <span style="color:#75715e">// IronSource
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:vungle:7.5.0.1&#39;</span> <span style="color:#75715e">// Vungle (Liftoff)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:mintegral:16.9.71.0&#39;</span> <span style="color:#75715e">// Mintegral
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:pangle:7.3.0.3.0&#39;</span> <span style="color:#75715e">// Pangle
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:inmobi:10.8.3.1&#39;</span><span style="color:#75715e">//InMobi
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.ads.mediation:fyber:8.3.7.0&#39;</span><span style="color:#75715e">//DT Exchange
+</span></span></span></code></pre></div><p>如果你使用了Pangle、Mintegral、Chatboost、IronSource广告源，请在项目的settings.gradle中加入如下仓库：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>dependencyResolutionManagement <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    repositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">set</span><span style="color:#f92672">(</span>RepositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">FAIL_ON_PROJECT_REPOS</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    repositories <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        google<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        mavenCentral<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#39;https://artifact.bytedance.com/repository/pangle/&#39;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//Pangle
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#34;https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea&#34;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//Mintegral
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#34;https://cboost.jfrog.io/artifactory/chartboost-ads/&#34;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//chartboost
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#34;https://android-sdk.is.com&#34;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//ironsource
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><h2 id="max-ads使用的广告依赖">
+  Max Ads使用的广告依赖
+  
+  <a class="anchor" href="#max-ads%e4%bd%bf%e7%94%a8%e7%9a%84%e5%b9%bf%e5%91%8a%e4%be%9d%e8%b5%96">#</a>
+  
+</h2>
+<p>如果你使用Max Ads功能库，请你根据需要选择如下的广告依赖：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:bytedance-adapter:6.2.0.5.1&#39;</span> <span style="color:#75715e">//Pangle
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:facebook-adapter:6.16.0.2&#39;</span> <span style="color:#75715e">//Meta(Facebook)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:google-adapter:22.6.0.1&#39;</span> <span style="color:#75715e">//Admob
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:google-ad-manager-adapter:22.6.0.1&#39;</span> <span style="color:#75715e">//Google Ad Manager
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:ironsource-adapter:8.3.0.0.1&#39;</span> <span style="color:#75715e">//IronSource
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:mytarget-adapter:5.22.1.0&#39;</span><span style="color:#75715e">//MyTarget
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:mintegral-adapter:16.8.51.0&#39;</span> <span style="color:#75715e">//Mintegral
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:smaato-adapter:22.6.2.0&#39;</span> <span style="color:#75715e">//Smaato
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:unityads-adapter:4.12.2.0&#39;</span><span style="color:#75715e">//Unity
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:yandex-adapter:7.4.0.0&#39;</span><span style="color:#75715e">//Yandex
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:bigoads-adapter:4.7.0.0&#39;</span><span style="color:#75715e">//BIGO
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:chartboost-adapter:9.7.0.2&#39;</span><span style="color:#75715e">//Chartboost
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.google.android.gms:play-services-base:16.1.0&#39;</span>
+</span></span><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:fyber-adapter:8.3.1.0&#39;</span><span style="color:#75715e">//DT Exchange
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:vungle-adapter:7.4.1.0&#39;</span><span style="color:#75715e">//Liftoff
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">//以下为inmobi使用
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>implementation <span style="color:#e6db74">&#39;com.applovin.mediation:inmobi-adapter:10.7.7.0&#39;</span>
+</span></span><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;com.squareup.picasso:picasso:2.71828&#39;</span>
+</span></span><span style="display:flex;"><span>implementation <span style="color:#e6db74">&#39;androidx.recyclerview:recyclerview:1.1.0&#39;</span>
+</span></span></code></pre></div><p>如果你使用了Pangle、Mintegral、Chatboost、Smaato、IronSource广告源，请在项目的settings.gradle中加入如下仓库：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-gradle" data-lang="gradle"><span style="display:flex;"><span>dependencyResolutionManagement <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    repositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">set</span><span style="color:#f92672">(</span>RepositoriesMode<span style="color:#f92672">.</span><span style="color:#a6e22e">FAIL_ON_PROJECT_REPOS</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    repositories <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        google<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        mavenCentral<span style="color:#f92672">()</span>
+</span></span><span style="display:flex;"><span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#39;https://artifact.bytedance.com/repository/pangle/&#39;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//Pangle
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#34;https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea&#34;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//Mintegral
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#34;https://cboost.jfrog.io/artifactory/chartboost-ads/&#34;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//chartboost
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#34;https://android-sdk.is.com&#34;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//ironsource
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        maven <span style="color:#f92672">{</span> url <span style="color:#e6db74">&#34;https://s3.amazonaws.com/smaato-sdk-releases/&#34;</span> <span style="color:#f92672">}</span><span style="color:#75715e">//Smaato
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><h2 id="接入测试">
+  接入测试
+  
+  <a class="anchor" href="#%e6%8e%a5%e5%85%a5%e6%b5%8b%e8%af%95">#</a>
+  
+</h2>
+<h3 id="admob">
+  Admob
+  
+  <a class="anchor" href="#admob">#</a>
+  
+</h3>
+<h4 id="测试debug广告">
+  测试Debug广告
+  
+  <a class="anchor" href="#%e6%b5%8b%e8%af%95debug%e5%b9%bf%e5%91%8a">#</a>
+  
+</h4>
+<p>设置init方法中的isDebug为true，此时所有广告id会被替换为测试广告id。</p>
+<h4 id="测试正式广告id">
+  测试正式广告id
+  
+  <a class="anchor" href="#%e6%b5%8b%e8%af%95%e6%ad%a3%e5%bc%8f%e5%b9%bf%e5%91%8aid">#</a>
+  
+</h4>
+<p>设置init方法中的isDebug为false，并且在testSignatureSHA1参数中传入你要测试的包名SHA1值。这个值可以通过在该包的Logcat日志中搜索关键词SHA1获得。</p>
+<p>此时你应该可以看到Admob Ad Inspector弹窗，在此弹窗中你可以检查广告源和广告id的接入情况。</p>
+<h3 id="applovin-max">
+  AppLovin Max
+  
+  <a class="anchor" href="#applovin-max">#</a>
+  
+</h3>
+<p>设置init方法中的isDebug为true，此时你应该可以看到AppLovin Max的Debug弹窗，你可以在此弹窗中检查广告源的接入和各广告id的接入情况。</p>
+<blockquote class="book-hint default">
+  
+测试完成后，应用上线前你应该确保init方法的isDebug设置为false。
+
+</blockquote>
+
+<h3 id="admob-waterfall-40">
+  Admob Waterfall 4.0
+  
+  <a class="anchor" href="#admob-waterfall-40">#</a>
+  
+</h3>
+<p><strong>测试Debug广告</strong></p>
+<blockquote class="book-hint default">
+  
+你应该只在尚未上线的新游戏上使用Debug广告单元进行测试，以保证广告接入正确。
+
+</blockquote>
+
+<p>参考下一节 Admob Waterfall 4.0 接入说明，将RemoteConfig中对应字段下的正式广告id（形似 <code>ca-app-pub-3940256099942544/1033173712</code>），以如下规则进行替换：</p>
+<ol>
+<li>将所有1开头的广告单元后的广告id，替换为 <code>ca-app-pub-3940256099942544/1033173712</code> </li>
+<li>将所有2开头的广告单元后的广告id，替换为 <code>ca-app-pub-3940256099942544/2247696115</code> </li>
+<li>将所有3开头的广告单元后的广告id，替换为 <code>ca-app-pub-3940256099942544/5224354917</code> </li>
+<li>将所有4开头的广告单元后的广告id，替换为 <code>ca-app-pub-3940256099942544/2247696110</code></li>
+</ol>
+<p><strong>测试正式广告id</strong></p>
+<p>在testSignatureSHA1参数中传入你要测试的包名SHA1值。这个值可以通过在该包的Logcat日志中搜索关键词SHA1获得。</p>
+<p>此时你应该可以看到Admob Ad Inspector弹窗，在此弹窗中你可以检查广告源和广告id的接入情况。</p>
+<h2 id="admob-waterfall-40-接入说明">
+  Admob Waterfall 4.0 接入说明
+  
+  <a class="anchor" href="#admob-waterfall-40-%e6%8e%a5%e5%85%a5%e8%af%b4%e6%98%8e">#</a>
+  
+</h2>
+<blockquote class="book-hint default">
+  
+本SDK使用的Admob Waterfall实现版本为4.0版本
+
+</blockquote>
+
+<blockquote class="book-hint default">
+  
+关于如何使用Firebase RemoteConfig，请阅读事件记录模块中的接入说明部分
+
+</blockquote>
+
+<p>Admob Waterfall 使用 Firebase RemoteConfig 来获取瀑布流广告使用的广告序列，你需要在项目的 RemoteConfig 的 remote_config_defaults.xml 中加入如下内容：</p>
+<blockquote class="book-hint default">
+  
+&#x20; 务必填入你的项目所使用的自定义广告瀑布流id值，不要留空！
+
+</blockquote>
+
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span>    <span style="color:#f92672">&lt;entry&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;key&gt;</span>WaterFallAdIdsInterstitial4<span style="color:#f92672">&lt;/key&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;value&gt;</span> <span style="color:#f92672">&lt;/value&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/entry&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;entry&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;key&gt;</span>WaterFallAdIdsRewarded4<span style="color:#f92672">&lt;/key&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;value&gt;</span> <span style="color:#f92672">&lt;/value&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/entry&gt;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;entry&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;key&gt;</span>WaterFallAdIdsBanner4<span style="color:#f92672">&lt;/key&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;value&gt;</span> <span style="color:#f92672">&lt;/value&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/entry&gt;</span>
+</span></span></code></pre></div><h2 id="最佳实践">
+  最佳实践
+  
+  <a class="anchor" href="#%e6%9c%80%e4%bd%b3%e5%ae%9e%e8%b7%b5">#</a>
+  
+</h2>
+<p>在接入广告SDK时，请务必参考如下最佳实践做法，以保证你的广告可以按照预期工作：</p>
+<ul>
+<li><strong>总是在收到initAds的回调后调用广告的加载和展示等方法。</strong>这种做法可以避免一些ANR，以及保证广告SDK内部逻辑的正确进行。强烈建议你在initAds的回调中加载广告和展示Banner广告。</li>
+<li><strong>仅调用一次广告加载方法。</strong>广告SDK内部会自动进行后续广告的加载处理，因此你不需要再次进行广告加载。</li>
+<li>banner广告不需要加载，请直接调用showBannerAd方法，SDK内部会根据showBannerAd中传递的参数在加载成功后自动展示banner广告。</li>
+<li><strong>Admob Waterfall 模块中，广告加载的回调函数不生效</strong>，因此你不应该在使用此模块时依赖任何广告加载回调。</li>
+</ul>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="方法详情" />
+        <span>方法详情</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="flex align-center book-icon">
+        <span>归因功能模块</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="归因功能模块" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#admob-ads使用的广告依赖">Admob Ads使用的广告依赖</a></li>
+        <li><a href="#max-ads使用的广告依赖">Max Ads使用的广告依赖</a></li>
+        <li><a href="#接入测试">接入测试</a>
+          <ul>
+            <li><a href="#admob">Admob</a></li>
+            <li><a href="#applovin-max">AppLovin Max</a></li>
+            <li><a href="#admob-waterfall-40">Admob Waterfall 4.0</a></li>
+          </ul>
+        </li>
+        <li><a href="#admob-waterfall-40-接入说明">Admob Waterfall 4.0 接入说明</a></li>
+        <li><a href="#最佳实践">最佳实践</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

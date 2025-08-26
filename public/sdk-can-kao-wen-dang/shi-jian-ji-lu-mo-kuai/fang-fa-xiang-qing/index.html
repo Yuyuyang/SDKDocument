@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  方法详情
+  
+  #
+  
+
+
+  公开方法详情
+  
+  #
+  
+
+
+  getUserPseudoId()
+  
+  #
+  
+
+获取Firebase SDK生成的伪用户id。
+Cocos2dx:
+std::string getUserPseudoId()
+Unity:
+public static string GetUserPseudoId()
+
+  返回值
+  
+  #
+  
+
+一个string值，表示此设备的伪用户id。
+
+  参数值
+  
+  #
+  
+
+无
+
+  setUserProperty
+  
+  #
+  
+
+设置Firebase SDK中的用户属性
+Cocos2dx:
+void setUserProperty(const std::string&amp; userPropertyKey, const std::string&amp; userPropertyValue)
+Unity:
+public static void SetUserProperty(string userPropertyKey, string userPropertyValue)
+
+  返回值
+  
+  #
+  
+
+无
+
+  参数值
+  
+  #
+  
+
+
+  
+      
+          参数名
+          参数描述
+      
+  
+  
+      
+          userPropertyKey
+          一个string值，表示用户参数名
+      
+      
+          userPropertyValue
+          一个string值，表示用户参数值
+      
+  
+
+
+  logEvent
+  
+  #
+  
+
+上传Firebase无参数事件。事件名应该满足以下链接中的规则：
+{% embed url=&ldquo;
+  https://support.google.com/analytics/answer/9267744?sjid=15456244386350553730-AP&#34; %}
+Cocos2dx:
+void logEvent(const std::string&amp; eventName)
+Unity:
+public static void LogEvent(string eventName)
+
+  返回值
+  
+  #
+  
+
+无">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="方法详情">
+  <meta property="og:description" content="方法详情#公开方法详情#getUserPseudoId()#获取Firebase SDK生成的伪用户id。
+Cocos2dx:
+std::string getUserPseudoId() Unity:
+public static string GetUserPseudoId() 返回值#一个string值，表示此设备的伪用户id。
+参数值#无
+setUserProperty#设置Firebase SDK中的用户属性
+Cocos2dx:
+void setUserProperty(const std::string&amp; userPropertyKey, const std::string&amp; userPropertyValue) Unity:
+public static void SetUserProperty(string userPropertyKey, string userPropertyValue) 返回值#无
+参数值#参数名 参数描述 userPropertyKey 一个string值，表示用户参数名 userPropertyValue 一个string值，表示用户参数值 logEvent#上传Firebase无参数事件。事件名应该满足以下链接中的规则：
+{% embed url=“https://support.google.com/analytics/answer/9267744?sjid=15456244386350553730-AP&#34; %}
+Cocos2dx:
+void logEvent(const std::string&amp; eventName) Unity:
+public static void LogEvent(string eventName) 返回值#无">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>方法详情 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="active">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>方法详情</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#公开方法详情">公开方法详情</a>
+          <ul>
+            <li><a href="#getuserpseudoid">getUserPseudoId()</a></li>
+            <li><a href="#setuserproperty">setUserProperty</a></li>
+            <li><a href="#logevent">logEvent</a></li>
+            <li><a href="#logevent-1">logEvent</a></li>
+            <li><a href="#setremoteconfigupdatecallback">setRemoteConfigUpdateCallback</a></li>
+            <li><a href="#getremoteconfigupdatestatus">getRemoteConfigUpdateStatus</a></li>
+            <li><a href="#getintremoteconfig">getIntRemoteConfig</a></li>
+            <li><a href="#getstringremoteconfig">getStringRemoteConfig</a></li>
+            <li><a href="#getdoubleremoteconfig">getDoubleRemoteConfig</a></li>
+            <li><a href="#getboolremoteconfig">getBoolRemoteConfig</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="方法详情">
+  方法详情
+  
+  <a class="anchor" href="#%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h1>
+<h2 id="公开方法详情">
+  公开方法详情
+  
+  <a class="anchor" href="#%e5%85%ac%e5%bc%80%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h2>
+<h3 id="getuserpseudoid">
+  getUserPseudoId()
+  
+  <a class="anchor" href="#getuserpseudoid">#</a>
+  
+</h3>
+<p>获取Firebase SDK生成的伪用户id。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getUserPseudoId()
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetUserPseudoId()
+</span></span></code></pre></div><h4 id="返回值">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc">#</a>
+  
+</h4>
+<p>一个string值，表示此设备的伪用户id。</p>
+<h4 id="参数值">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="setuserproperty">
+  setUserProperty
+  
+  <a class="anchor" href="#setuserproperty">#</a>
+  
+</h3>
+<p>设置Firebase SDK中的用户属性</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> setUserProperty(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> userPropertyKey, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> userPropertyValue)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> SetUserProperty(<span style="color:#66d9ef">string</span> userPropertyKey, <span style="color:#66d9ef">string</span> userPropertyValue)
+</span></span></code></pre></div><h4 id="返回值-1">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-1">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-1">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-1">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>userPropertyKey</td>
+          <td>一个string值，表示用户参数名</td>
+      </tr>
+      <tr>
+          <td>userPropertyValue</td>
+          <td>一个string值，表示用户参数值</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="logevent">
+  logEvent
+  
+  <a class="anchor" href="#logevent">#</a>
+  
+</h3>
+<p>上传Firebase无参数事件。事件名应该满足以下链接中的规则：</p>
+<p>{% embed url=&ldquo;
+  <a href="https://support.google.com/analytics/answer/9267744?sjid=15456244386350553730-AP%22">https://support.google.com/analytics/answer/9267744?sjid=15456244386350553730-AP"</a> %}</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> logEvent(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> eventName)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> LogEvent(<span style="color:#66d9ef">string</span> eventName)
+</span></span></code></pre></div><h4 id="返回值-2">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-2">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-2">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-2">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>eventName</td>
+          <td>一个string值，表示事件名。</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="logevent-1">
+  logEvent
+  
+  <a class="anchor" href="#logevent-1">#</a>
+  
+</h3>
+<p>上传Firebase自定义参数事件。事件名应该满足上述链接中的规则。</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> logEvent(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> eventName, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span>FirebaseEventParam<span style="color:#f92672">&gt;&amp;</span> parameterValues)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> LogEvent(<span style="color:#66d9ef">string</span> eventName, Dictionary&lt;<span style="color:#66d9ef">string</span>, <span style="color:#66d9ef">object</span>&gt; parameters)
+</span></span></code></pre></div><h4 id="返回值-3">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-3">#</a>
+  
+</h4>
+<p>无</p>
+<h4 id="参数值-3">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-3">#</a>
+  
+</h4>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>eventName</td>
+          <td>一个string值，表示事件名</td>
+      </tr>
+      <tr>
+          <td>parameterValues/parameters</td>
+          <td>一个自定义的动态数组容器/一个Dictionary对象，表示该事件使用的参数</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="setremoteconfigupdatecallback">
+  setRemoteConfigUpdateCallback
+  
+  <a class="anchor" href="#setremoteconfigupdatecallback">#</a>
+  
+</h3>
+<p>设置RemoteData Config更新完成后执行的回调。</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> setRemoteConfigUpdateCallback(<span style="color:#66d9ef">const</span> FirebaseSdkBoolParamCallback<span style="color:#f92672">&amp;</span> callback <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>)
+</span></span></code></pre></div><p>Unity:</p>
+<pre class="language-csharp"><code class="lang-csharp"><strong>public static void SetRemoteConfigUpdateCallback(GameSdkBoolParamVoidCallback callback = null)
+</strong></code></pre>
+<p>返回值</p>
+<p>无</p>
+<p>参数值</p>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>callback</td>
+          <td>一个(bool)类型的回调函数，表示RemoteData Config更新完成后执行的回调，其中的bool类型参数表示是否和远端服务器成功进行数据同步</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getremoteconfigupdatestatus">
+  getRemoteConfigUpdateStatus
+  
+  <a class="anchor" href="#getremoteconfigupdatestatus">#</a>
+  
+</h3>
+<p>获取RemoteData Config的更新情况</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> getRemoteConfigUpdateStatus()
+</span></span></code></pre></div><p><strong>Unity:</strong> </p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">bool</span> GetRemoteConfigUpdateStatus()
+</span></span></code></pre></div><h4 id="返回值-4">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-4">#</a>
+  
+</h4>
+<p>一个bool值，表示RemoteData Config是否已经进行了更新</p>
+<h4 id="参数值-4">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-4">#</a>
+  
+</h4>
+<p>无</p>
+<h3 id="getintremoteconfig">
+  getIntRemoteConfig
+  
+  <a class="anchor" href="#getintremoteconfig">#</a>
+  
+</h3>
+<p>使用Remote Config获取int类型的数据</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> getIntRemoteConfig(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">int</span> GetIntRemoteConfig(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-5">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-5">#</a>
+  
+</h4>
+<p>一个int值，表示要获取的值。</p>
+<h4 id="参数值-5">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-5">#</a>
+  
+</h4>
+<table><thead><tr><th width="247">参数名</th><th>参数描述</th></tr></thead><tbody><tr><td>key</td><td>一个string值，表示要获取的键名</td></tr></tbody></table>
+<h3 id="getstringremoteconfig">
+  getStringRemoteConfig
+  
+  <a class="anchor" href="#getstringremoteconfig">#</a>
+  
+</h3>
+<p>使用Remote Config获取string类型的数据</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>string getStringRemoteConfig(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key);
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">string</span> GetStringRemoteConfig(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-6">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-6">#</a>
+  
+</h4>
+<p>一个string值，表示要获取的值。</p>
+<h4 id="参数值-6">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-6">#</a>
+  
+</h4>
+<table><thead><tr><th width="247">参数名</th><th>参数描述</th></tr></thead><tbody><tr><td>key</td><td>一个string值，表示要获取的键名</td></tr></tbody></table>
+<h3 id="getdoubleremoteconfig">
+  getDoubleRemoteConfig
+  
+  <a class="anchor" href="#getdoubleremoteconfig">#</a>
+  
+</h3>
+<p>使用Remote Config获取double类型的数据</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">double</span> getDoubleRemoteConfig(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> key)
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">double</span> GetDoubleRemoteConfig(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-7">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-7">#</a>
+  
+</h4>
+<p>一个double值，表示要获取的值。</p>
+<h4 id="参数值-7">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-7">#</a>
+  
+</h4>
+<table><thead><tr><th width="247">参数名</th><th>参数描述</th></tr></thead><tbody><tr><td>key</td><td>一个string值，表示要获取的键名</td></tr></tbody></table>
+<h3 id="getboolremoteconfig">
+  getBoolRemoteConfig
+  
+  <a class="anchor" href="#getboolremoteconfig">#</a>
+  
+</h3>
+<p>使用Remote Config获取bool类型的数据</p>
+<p>Cocos2dx:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">getBoolRemoteConfig</span>(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string <span style="color:#f92672">&amp;</span>key);
+</span></span></code></pre></div><p>Unity:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">bool</span> GetBoolRemoteConfig(<span style="color:#66d9ef">string</span> key)
+</span></span></code></pre></div><h4 id="返回值-8">
+  返回值
+  
+  <a class="anchor" href="#%e8%bf%94%e5%9b%9e%e5%80%bc-8">#</a>
+  
+</h4>
+<p>一个bool值，表示要获取的值。</p>
+<h4 id="参数值-8">
+  参数值
+  
+  <a class="anchor" href="#%e5%8f%82%e6%95%b0%e5%80%bc-8">#</a>
+  
+</h4>
+<table><thead><tr><th width="247">参数名</th><th>参数描述</th></tr></thead><tbody><tr><td>key</td><td>一个string值，表示要获取的键名</td></tr></tbody></table>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="事件记录模块" />
+        <span>事件记录模块</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="flex align-center book-icon">
+        <span>接入说明</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="接入说明" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#公开方法详情">公开方法详情</a>
+          <ul>
+            <li><a href="#getuserpseudoid">getUserPseudoId()</a></li>
+            <li><a href="#setuserproperty">setUserProperty</a></li>
+            <li><a href="#logevent">logEvent</a></li>
+            <li><a href="#logevent-1">logEvent</a></li>
+            <li><a href="#setremoteconfigupdatecallback">setRemoteConfigUpdateCallback</a></li>
+            <li><a href="#getremoteconfigupdatestatus">getRemoteConfigUpdateStatus</a></li>
+            <li><a href="#getintremoteconfig">getIntRemoteConfig</a></li>
+            <li><a href="#getstringremoteconfig">getStringRemoteConfig</a></li>
+            <li><a href="#getdoubleremoteconfig">getDoubleRemoteConfig</a></li>
+            <li><a href="#getboolremoteconfig">getBoolRemoteConfig</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

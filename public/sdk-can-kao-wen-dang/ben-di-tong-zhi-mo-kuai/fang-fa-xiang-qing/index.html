@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  方法详情
+  
+  #
+  
+
+
+  
+在使用这些方法之前，你应该先阅读接入说明来进一步了解本地通知的使用。
+
+
+
+
+  公共方法详情
+  
+  #
+  
+
+
+  sendAlarmRemind
+  
+  #
+  
+
+发送一个SDK内置的默认样式通知。
+
+  
+&#x20;阅读接入说明来进一步了解如何使用本地通知。
+
+
+
+Cocos2dx:
+void sendAlarmRemind(const std::vector&lt;int&gt;&amp; hours, int beginAfterDays, int cancelAfterDays, 
+                         int style, int requestCode, const std::string&amp; actionName, 
+                         const std::string&amp; nameSpace)
+Unity:
+public static void SendAlarmRemind(int[] hours, int beginAfterDays, int cancelAfterDays, 
+                                          int style, int requestCode, string actionName, string nameSpace)
+返回值
+ 无
+参数值
+
+  
+      
+          参数名
+          参数描述
+      
+  
+  
+      
+          hours
+          一个int数组，可以最多包含两个24小时制的时间值，表示要发送通知的时间
+      
+      
+          beginAfterDays
+          一个int值，表示在这个天数后开始发送通知
+      
+      
+          cancelAfterDays
+          一个int值，表示在这个天数后停止发送通知
+      
+      
+          style
+          一个int值，1表示使用默认的自定义样式，2表示使用默认大图样式
+      
+      
+          requestCode
+          一个int值，用于唯一性表示某条通知
+      
+      
+          actionName
+          一个字符串，表示点击通知后所要唤起的action入口名称
+      
+      
+          nameSpace
+          一个字符串，表示应用的命名空间，通常为此应用的包名
+      
+  
+
+
+  sendCustomAlarmRemind
+  
+  #
+  
+
+发送一个自定义样式通知。
+
+  
+阅读接入说明来进一步了解如何使用本地通知。
+
+
+
+Cocos2dx:
+void sendCustomAlarmRemind(const std::vector&lt;int&gt;&amp; hours, int beginAfterDays, int cancelAfterDays, 
+                               int requestCode, int layoutResId, const std::vector&lt;int&gt;&amp; notifyBgResIdsArray, 
+                               const std::vector&lt;int&gt;&amp; notifyTitleResIdsArray, 
+                               const std::vector&lt;int&gt;&amp; notifyDescResIdsArray, 
+                               const std::string&amp; actionName, const std::string&amp; nameSpace);
+Unity:">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="方法详情">
+  <meta property="og:description" content="方法详情#在使用这些方法之前，你应该先阅读接入说明来进一步了解本地通知的使用。公共方法详情#sendAlarmRemind#发送一个SDK内置的默认样式通知。
+ 阅读接入说明来进一步了解如何使用本地通知。Cocos2dx:
+void sendAlarmRemind(const std::vector&lt;int&gt;&amp; hours, int beginAfterDays, int cancelAfterDays, int style, int requestCode, const std::string&amp; actionName, const std::string&amp; nameSpace) Unity:
+public static void SendAlarmRemind(int[] hours, int beginAfterDays, int cancelAfterDays, int style, int requestCode, string actionName, string nameSpace) 返回值
+无
+参数值
+参数名 参数描述 hours 一个int数组，可以最多包含两个24小时制的时间值，表示要发送通知的时间 beginAfterDays 一个int值，表示在这个天数后开始发送通知 cancelAfterDays 一个int值，表示在这个天数后停止发送通知 style 一个int值，1表示使用默认的自定义样式，2表示使用默认大图样式 requestCode 一个int值，用于唯一性表示某条通知 actionName 一个字符串，表示点击通知后所要唤起的action入口名称 nameSpace 一个字符串，表示应用的命名空间，通常为此应用的包名 sendCustomAlarmRemind#发送一个自定义样式通知。
+阅读接入说明来进一步了解如何使用本地通知。Cocos2dx:
+void sendCustomAlarmRemind(const std::vector&lt;int&gt;&amp; hours, int beginAfterDays, int cancelAfterDays, int requestCode, int layoutResId, const std::vector&lt;int&gt;&amp; notifyBgResIdsArray, const std::vector&lt;int&gt;&amp; notifyTitleResIdsArray, const std::vector&lt;int&gt;&amp; notifyDescResIdsArray, const std::string&amp; actionName, const std::string&amp; nameSpace); Unity:">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>方法详情 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="active">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>方法详情</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#公共方法详情">公共方法详情</a>
+          <ul>
+            <li><a href="#sendalarmremind">sendAlarmRemind</a></li>
+            <li><a href="#sendcustomalarmremind">sendCustomAlarmRemind</a></li>
+            <li><a href="#cancelalarmremind">cancelAlarmRemind</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="方法详情">
+  方法详情
+  
+  <a class="anchor" href="#%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h1>
+<blockquote class="book-hint default">
+  
+在使用这些方法之前，你应该先阅读接入说明来进一步了解本地通知的使用。
+
+</blockquote>
+
+<h2 id="公共方法详情">
+  公共方法详情
+  
+  <a class="anchor" href="#%e5%85%ac%e5%85%b1%e6%96%b9%e6%b3%95%e8%af%a6%e6%83%85">#</a>
+  
+</h2>
+<h3 id="sendalarmremind">
+  sendAlarmRemind
+  
+  <a class="anchor" href="#sendalarmremind">#</a>
+  
+</h3>
+<p>发送一个SDK内置的默认样式通知。</p>
+<blockquote class="book-hint default">
+  
+&#x20;阅读接入说明来进一步了解如何使用本地通知。
+
+</blockquote>
+
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> sendAlarmRemind(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span><span style="color:#66d9ef">int</span><span style="color:#f92672">&gt;&amp;</span> hours, <span style="color:#66d9ef">int</span> beginAfterDays, <span style="color:#66d9ef">int</span> cancelAfterDays, 
+</span></span><span style="display:flex;"><span>                         <span style="color:#66d9ef">int</span> style, <span style="color:#66d9ef">int</span> requestCode, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> actionName, 
+</span></span><span style="display:flex;"><span>                         <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> nameSpace)
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> SendAlarmRemind(<span style="color:#66d9ef">int</span>[] hours, <span style="color:#66d9ef">int</span> beginAfterDays, <span style="color:#66d9ef">int</span> cancelAfterDays, 
+</span></span><span style="display:flex;"><span>                                          <span style="color:#66d9ef">int</span> style, <span style="color:#66d9ef">int</span> requestCode, <span style="color:#66d9ef">string</span> actionName, <span style="color:#66d9ef">string</span> nameSpace)
+</span></span></code></pre></div><p><strong>返回值</strong></p>
+<p> 无</p>
+<p><strong>参数值</strong></p>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>hours</td>
+          <td>一个int数组，可以最多包含两个24小时制的时间值，表示要发送通知的时间</td>
+      </tr>
+      <tr>
+          <td>beginAfterDays</td>
+          <td>一个int值，表示在这个天数后开始发送通知</td>
+      </tr>
+      <tr>
+          <td>cancelAfterDays</td>
+          <td>一个int值，表示在这个天数后停止发送通知</td>
+      </tr>
+      <tr>
+          <td>style</td>
+          <td>一个int值，1表示使用默认的自定义样式，2表示使用默认大图样式</td>
+      </tr>
+      <tr>
+          <td>requestCode</td>
+          <td>一个int值，用于唯一性表示某条通知</td>
+      </tr>
+      <tr>
+          <td>actionName</td>
+          <td>一个字符串，表示点击通知后所要唤起的action入口名称</td>
+      </tr>
+      <tr>
+          <td>nameSpace</td>
+          <td>一个字符串，表示应用的命名空间，通常为此应用的包名</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="sendcustomalarmremind">
+  sendCustomAlarmRemind
+  
+  <a class="anchor" href="#sendcustomalarmremind">#</a>
+  
+</h3>
+<p>发送一个自定义样式通知。</p>
+<blockquote class="book-hint default">
+  
+阅读接入说明来进一步了解如何使用本地通知。
+
+</blockquote>
+
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">sendCustomAlarmRemind</span>(<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span><span style="color:#66d9ef">int</span><span style="color:#f92672">&gt;&amp;</span> hours, <span style="color:#66d9ef">int</span> beginAfterDays, <span style="color:#66d9ef">int</span> cancelAfterDays, 
+</span></span><span style="display:flex;"><span>                               <span style="color:#66d9ef">int</span> requestCode, <span style="color:#66d9ef">int</span> layoutResId, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span><span style="color:#66d9ef">int</span><span style="color:#f92672">&gt;&amp;</span> notifyBgResIdsArray, 
+</span></span><span style="display:flex;"><span>                               <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span><span style="color:#66d9ef">int</span><span style="color:#f92672">&gt;&amp;</span> notifyTitleResIdsArray, 
+</span></span><span style="display:flex;"><span>                               <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>vector<span style="color:#f92672">&lt;</span><span style="color:#66d9ef">int</span><span style="color:#f92672">&gt;&amp;</span> notifyDescResIdsArray, 
+</span></span><span style="display:flex;"><span>                               <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> actionName, <span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>string<span style="color:#f92672">&amp;</span> nameSpace);
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> SendCustomAlarmRemind(<span style="color:#66d9ef">int</span>[] hours, <span style="color:#66d9ef">int</span> beginAfterDays, <span style="color:#66d9ef">int</span> cancelAfterDays, 
+</span></span><span style="display:flex;"><span>                                               <span style="color:#66d9ef">int</span> requestCode, <span style="color:#66d9ef">int</span> layoutResId, <span style="color:#66d9ef">int</span>[] notifyBgResIdsArray, 
+</span></span><span style="display:flex;"><span>                                               <span style="color:#66d9ef">int</span>[] notifyTitleResIdsArray, <span style="color:#66d9ef">int</span>[] notifyDescResIdsArray, 
+</span></span><span style="display:flex;"><span>                                               <span style="color:#66d9ef">string</span> actionName, <span style="color:#66d9ef">string</span> nameSpace)
+</span></span></code></pre></div><p><strong>返回值</strong></p>
+<p>无</p>
+<p><strong>参数值</strong></p>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>hours</td>
+          <td>一个int数组，可以最多包含两个24小时制的时间值，表示要发送通知的时间</td>
+      </tr>
+      <tr>
+          <td>beginAfterDays</td>
+          <td>一个int值，表示在这个天数后开始发送通知</td>
+      </tr>
+      <tr>
+          <td>cancelAfterDays</td>
+          <td>一个int值，表示在这个天数后停止发送通知</td>
+      </tr>
+      <tr>
+          <td>requestCode</td>
+          <td>一个int值，用于唯一性表示某条通知</td>
+      </tr>
+      <tr>
+          <td>layoutResId</td>
+          <td>一个int值，这个值为你要使用的layout文件的Android资源ID</td>
+      </tr>
+      <tr>
+          <td>notifyBgResIdsArray</td>
+          <td>一个int数组，为你要使用的自定义layout背景的Android资源ID</td>
+      </tr>
+      <tr>
+          <td>notifyTitleResIdsArray</td>
+          <td>一个int数组，为你要使用的自定义layout标题的Android资源ID</td>
+      </tr>
+      <tr>
+          <td>notifyDescResIdsArray</td>
+          <td>一个int数组，为你要使用的自定义layout描述的Android资源ID</td>
+      </tr>
+      <tr>
+          <td>actionName</td>
+          <td>一个字符串，表示点击通知后所要唤起的action入口名称</td>
+      </tr>
+      <tr>
+          <td>nameSpace</td>
+          <td>一个字符串，表示应用的命名空间，通常为此应用的包名</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="cancelalarmremind">
+  cancelAlarmRemind
+  
+  <a class="anchor" href="#cancelalarmremind">#</a>
+  
+</h3>
+<p>取消指定requestCode的通知。</p>
+<p><strong>Cocos2dx:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">cancelAlarmRemind</span>(<span style="color:#66d9ef">int</span> requestCode);
+</span></span></code></pre></div><p><strong>Unity:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> CancelAlarmRemind(<span style="color:#66d9ef">int</span> requestCode)
+</span></span></code></pre></div><p>返回值</p>
+<p>无</p>
+<p>参数值</p>
+<table>
+  <thead>
+      <tr>
+          <th>参数名</th>
+          <th>参数描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>requestCode</td>
+          <td>一个int值，表示要取消的通知的requestCode</td>
+      </tr>
+  </tbody>
+</table>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="本地通知模块" />
+        <span>本地通知模块</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="flex align-center book-icon">
+        <span>接入说明</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="接入说明" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#方法详情">方法详情</a>
+      <ul>
+        <li><a href="#公共方法详情">公共方法详情</a>
+          <ul>
+            <li><a href="#sendalarmremind">sendAlarmRemind</a></li>
+            <li><a href="#sendcustomalarmremind">sendCustomAlarmRemind</a></li>
+            <li><a href="#cancelalarmremind">cancelAlarmRemind</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

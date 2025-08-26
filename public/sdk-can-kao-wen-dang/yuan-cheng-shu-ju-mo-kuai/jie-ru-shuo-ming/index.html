@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=53897&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  接入说明
+  
+  #
+  
+
+欢迎使用RemoteData SDK！通过此SDK，你可以实现以下功能：
+
+用户存档。你可以将用户的游戏数据上传至远端服务器，并且在用户更换设备后再次获取此数据。为了使用此功能，你需要接入Login SDK以允许用户使用第三方登录。这样将允许用户在新设备上登陆时同步数据。
+排行榜。你可以将需要参与排名的数据上传至远端服务器，服务器会对这些数据进行排序。你可以获取这些有序数据并展示给用户。
+
+
+  用户存档
+  
+  #
+  
+
+
+  上传存档
+  
+  #
+  
+
+使用 postUserData 上传游戏数据到服务器，首次上传时请将 uid 参数留空，用户的uid由服务器自动分配。在上传后使用 getUid 获取用户的 uid ，以后此用户的存档数据将与此 uid 绑定。你应该将游戏的数据格式化为一个base64格式的字符串通过 data 参数进行传递。properties 参数仅支持 json 格式的字符串。
+
+  获取存档
+  
+  #
+  
+
+使用 getUserDataByUid 或 getUserDataByOpenId 从服务器获取游戏数据。前者使用服务器的 uid 进行获取；后者使用第三方登录方式的OpenID进行获取。获取成功后，你可以使用 getStringValue，将参数指定为 &ldquo;data&rdquo; 以获取游戏的base64格式字符串。
+
+  删除存档
+  
+  #
+  
+
+Google和Apple均要求用户可以从服务器删除自己的数据，你可以使用 deleteUserData 以从服务器删除对应 uid 的用户数据。此操作不可逆，请在用户执行删除操作前提醒用户。
+
+  排行榜
+  
+  #
+  
+
+
+  上传排行榜数据
+  
+  #
+  
+
+排行榜功能同样使用 postUserData，你需要将用户参与排序的字段传递至自定义结构体 RankData 的 ranks 中。此外，排行榜也支持传递自定义的name字符串和avatar字符串。你可以使用后两者实现排行榜中头像和昵称的自定义。
+
+  获取排行榜数据
+  
+  #
+  
+
+你可以使用 getRankData 来获取排行榜数据，你可以指定要获取的排行榜的页码数和每页大小，你也可以通过 isLocal 参数控制获取地区榜单还是全球榜单。用户所在地区在首次初始化 RemoteData SDK 时确定并持久化在本地。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:53897/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/">
+  <meta property="og:site_name" content="上海襄翼-游戏SDK文档">
+  <meta property="og:title" content="接入说明">
+  <meta property="og:description" content="接入说明#欢迎使用RemoteData SDK！通过此SDK，你可以实现以下功能：
+用户存档。你可以将用户的游戏数据上传至远端服务器，并且在用户更换设备后再次获取此数据。为了使用此功能，你需要接入Login SDK以允许用户使用第三方登录。这样将允许用户在新设备上登陆时同步数据。 排行榜。你可以将需要参与排名的数据上传至远端服务器，服务器会对这些数据进行排序。你可以获取这些有序数据并展示给用户。 用户存档#上传存档#使用 postUserData 上传游戏数据到服务器，首次上传时请将 uid 参数留空，用户的uid由服务器自动分配。在上传后使用 getUid 获取用户的 uid ，以后此用户的存档数据将与此 uid 绑定。你应该将游戏的数据格式化为一个base64格式的字符串通过 data 参数进行传递。properties 参数仅支持 json 格式的字符串。
+获取存档#使用 getUserDataByUid 或 getUserDataByOpenId 从服务器获取游戏数据。前者使用服务器的 uid 进行获取；后者使用第三方登录方式的OpenID进行获取。获取成功后，你可以使用 getStringValue，将参数指定为 “data” 以获取游戏的base64格式字符串。
+删除存档#Google和Apple均要求用户可以从服务器删除自己的数据，你可以使用 deleteUserData 以从服务器删除对应 uid 的用户数据。此操作不可逆，请在用户执行删除操作前提醒用户。
+排行榜#上传排行榜数据#排行榜功能同样使用 postUserData，你需要将用户参与排序的字段传递至自定义结构体 RankData 的 ranks 中。此外，排行榜也支持传递自定义的name字符串和avatar字符串。你可以使用后两者实现排行榜中头像和昵称的自定义。
+获取排行榜数据#你可以使用 getRankData 来获取排行榜数据，你可以指定要获取的排行榜的页码数和每页大小，你也可以通过 isLocal 参数控制获取地区榜单还是全球榜单。用户所在地区在首次初始化 RemoteData SDK 时确定并持久化在本地。">
+  <meta property="og:locale" content="zh">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="sdk-can-kao-wen-dang">
+<title>接入说明 | 上海襄翼-游戏SDK文档</title>
+<link rel="icon" href="/favicon.png" >
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:53897/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/">
+<link rel="stylesheet" href="/book.min.d60d65c9fd57805d29fb9d7109cb03a93c46852bac9bb8cdfec366ee739b3605.css" integrity="sha256-1g1lyf1XgF0p&#43;51xCcsDqTxGhSusm7jN/sNm7nObNgU=" crossorigin="anonymous">
+  <script defer src="/fuse.min.js"></script>
+  <script defer src="/zh.search.min.d36e8aa83276ad4a5215fb376994e2c81822cc7af45c1fd2d54b97dec1750ef2.js" integrity="sha256-026KqDJ2rUpSFfs3aZTiyBgizHr0XB/S1UuX3sF1DvI=" crossorigin="anonymous"></script>
+
+  <script defer src="/sw.min.6f6f90fcb8eb1c49ec389838e6b801d0de19430b8e516902f8d75c3c8bd98739.js" integrity="sha256-b2&#43;Q/LjrHEnsOJg45rgB0N4ZQwuOUWkC&#43;NdcPIvZhzk=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr" class="book-kind-page book-type-sdk-can-kao-wen-dang">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    
+<aside class="book-menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/"><span>上海襄翼-游戏SDK文档</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/cocos2dxaxmol-yin-qing-jie-ru-shuo-ming/" class="">Cocos2dx/Axmol引擎接入说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/jie-ru-shuo-ming/unity-yin-qing-jie-ru-shuo-ming/" class="">Unity引擎接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/" class="">SDK参考文档</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/" class="">广告功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/guang-gao-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/" class="">归因功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gui-yin-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ji-chu-gong-neng-mo-kuai/" class="">基础功能模块</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/" class="">内购功能模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/nei-gou-gong-neng-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/" class="">Facebook模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/facebook-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/" class="">事件记录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/shi-jian-ji-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/" class="">隐私合规模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yin-si-he-gui-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/" class="">工具类模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/gong-ju-lei-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/" class="">三方登录模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/san-fang-deng-lu-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/" class="">远程数据模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/jie-ru-shuo-ming/" class="active">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="">本地通知模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/jie-ru-shuo-ming/" class="">接入说明</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/" class="">PAD模块</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/sdk-can-kao-wen-dang/pad-mo-kuai/fang-fa-xiang-qing/" class="">方法详情</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/yi-lai-shuo-ming/" class="">依赖说明</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/geng-xin-ri-zhi/" class="">更新日志</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="https://github.com/alex-shpak/hugo-book/"  target="_blank" rel="noopener">
+        Github
+      </a>
+  </li>
+  
+  <li>
+    <a href="https://themes.gohugo.io/themes/hugo-book/"  target="_blank" rel="noopener">
+        Hugo Themes
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>接入说明</h3>
+
+  <label for="toc-control">
+    
+    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#用户存档">用户存档</a>
+          <ul>
+            <li><a href="#上传存档">上传存档</a></li>
+            <li><a href="#获取存档">获取存档</a></li>
+            <li><a href="#删除存档">删除存档</a></li>
+          </ul>
+        </li>
+        <li><a href="#排行榜">排行榜</a>
+          <ul>
+            <li><a href="#上传排行榜数据">上传排行榜数据</a></li>
+            <li><a href="#获取排行榜数据">获取排行榜数据</a></li>
+            <li><a href="#设置特殊排行榜">设置特殊排行榜</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="接入说明">
+  接入说明
+  
+  <a class="anchor" href="#%e6%8e%a5%e5%85%a5%e8%af%b4%e6%98%8e">#</a>
+  
+</h1>
+<p>欢迎使用RemoteData SDK！通过此SDK，你可以实现以下功能：</p>
+<ol>
+<li>用户存档。你可以将用户的游戏数据上传至远端服务器，并且在用户更换设备后再次获取此数据。为了使用此功能，你需要接入Login SDK以允许用户使用第三方登录。这样将允许用户在新设备上登陆时同步数据。</li>
+<li>排行榜。你可以将需要参与排名的数据上传至远端服务器，服务器会对这些数据进行排序。你可以获取这些有序数据并展示给用户。</li>
+</ol>
+<h2 id="用户存档">
+  用户存档
+  
+  <a class="anchor" href="#%e7%94%a8%e6%88%b7%e5%ad%98%e6%a1%a3">#</a>
+  
+</h2>
+<h3 id="上传存档">
+  上传存档
+  
+  <a class="anchor" href="#%e4%b8%8a%e4%bc%a0%e5%ad%98%e6%a1%a3">#</a>
+  
+</h3>
+<p>使用 postUserData 上传游戏数据到服务器，首次上传时请将 uid 参数留空，用户的uid由服务器自动分配。在上传后使用 getUid 获取用户的 uid ，以后此用户的存档数据将与此 uid 绑定。你应该将游戏的数据格式化为一个base64格式的字符串通过 data 参数进行传递。properties 参数仅支持 json 格式的字符串。</p>
+<h3 id="获取存档">
+  获取存档
+  
+  <a class="anchor" href="#%e8%8e%b7%e5%8f%96%e5%ad%98%e6%a1%a3">#</a>
+  
+</h3>
+<p>使用 getUserDataByUid 或 getUserDataByOpenId 从服务器获取游戏数据。前者使用服务器的 uid 进行获取；后者使用第三方登录方式的OpenID进行获取。获取成功后，你可以使用 getStringValue，将参数指定为 &ldquo;data&rdquo; 以获取游戏的base64格式字符串。</p>
+<h3 id="删除存档">
+  删除存档
+  
+  <a class="anchor" href="#%e5%88%a0%e9%99%a4%e5%ad%98%e6%a1%a3">#</a>
+  
+</h3>
+<p>Google和Apple均要求用户可以从服务器删除自己的数据，你可以使用 deleteUserData 以从服务器删除对应 uid 的用户数据。此操作不可逆，请在用户执行删除操作前提醒用户。</p>
+<h2 id="排行榜">
+  排行榜
+  
+  <a class="anchor" href="#%e6%8e%92%e8%a1%8c%e6%a6%9c">#</a>
+  
+</h2>
+<h3 id="上传排行榜数据">
+  上传排行榜数据
+  
+  <a class="anchor" href="#%e4%b8%8a%e4%bc%a0%e6%8e%92%e8%a1%8c%e6%a6%9c%e6%95%b0%e6%8d%ae">#</a>
+  
+</h3>
+<p>排行榜功能同样使用 postUserData，你需要将用户参与排序的字段传递至自定义结构体 RankData 的 ranks 中。此外，排行榜也支持传递自定义的name字符串和avatar字符串。你可以使用后两者实现排行榜中头像和昵称的自定义。</p>
+<h3 id="获取排行榜数据">
+  获取排行榜数据
+  
+  <a class="anchor" href="#%e8%8e%b7%e5%8f%96%e6%8e%92%e8%a1%8c%e6%a6%9c%e6%95%b0%e6%8d%ae">#</a>
+  
+</h3>
+<p>你可以使用 getRankData 来获取排行榜数据，你可以指定要获取的排行榜的页码数和每页大小，你也可以通过 isLocal 参数控制获取地区榜单还是全球榜单。用户所在地区在首次初始化 RemoteData SDK 时确定并持久化在本地。</p>
+<h3 id="设置特殊排行榜">
+  设置特殊排行榜
+  
+  <a class="anchor" href="#%e8%ae%be%e7%bd%ae%e7%89%b9%e6%ae%8a%e6%8e%92%e8%a1%8c%e6%a6%9c">#</a>
+  
+</h3>
+<p>你可以设置定时开启的活动排行榜（如定时开启的冠军赛排行榜）。在后端完成配置后，使用 getEventStatus 获取目前启用的活动。当活动启用时，你使用 getRankData 所获取的排行榜会发生变化，参与活动排序的字段会生效。在活动未启用时，活动排序字段不会生效，其余字段仍然参与排序。</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+
+
+  
+  
+  
+  <div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/yuan-cheng-shu-ju-mo-kuai/fang-fa-xiang-qing/" class="flex align-center book-icon">
+        <img src="/svg/backward.svg" class="book-icon" alt="Previous" title="方法详情" />
+        <span>方法详情</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/sdk-can-kao-wen-dang/ben-di-tong-zhi-mo-kuai/" class="flex align-center book-icon">
+        <span>本地通知模块</span>
+        <img src="/svg/forward.svg" class="book-icon" alt="Next" title="本地通知模块" />
+      </a>
+    
+    </span>
+  </div>
+  
+
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+
+<aside class="book-toc">
+  <div class="book-toc-content">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#接入说明">接入说明</a>
+      <ul>
+        <li><a href="#用户存档">用户存档</a>
+          <ul>
+            <li><a href="#上传存档">上传存档</a></li>
+            <li><a href="#获取存档">获取存档</a></li>
+            <li><a href="#删除存档">删除存档</a></li>
+          </ul>
+        </li>
+        <li><a href="#排行榜">排行榜</a>
+          <ul>
+            <li><a href="#上传排行榜数据">上传排行榜数据</a></li>
+            <li><a href="#获取排行榜数据">获取排行榜数据</a></li>
+            <li><a href="#设置特殊排行榜">设置特殊排行榜</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </div>
+</aside>
+
+ 
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
